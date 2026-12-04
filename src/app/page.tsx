@@ -16,7 +16,9 @@ export default function Inicio() {
     <>
       <div className="banda">
         <h1>Sistema web de gestión del programa de formación docente</h1>
-        <p>La aplicación está en construcción: todavía no se puede iniciar sesión.</p>
+        <p>
+          La aplicación está en construcción. <a href="/ingresar">Ingresar con cuenta institucional</a>
+        </p>
       </div>
       <main>
         <section aria-labelledby="consulta">

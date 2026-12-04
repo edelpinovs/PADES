@@ -89,6 +89,9 @@ a {
 .banda p {
   margin: 2px 0 0;
 }
+.banda a {
+  color: #fff;
+}
 main {
   flex: 1;
   display: flex;
@@ -130,4 +133,49 @@ ul {
   color: #fff;
   font-size: 0.85rem;
   text-align: center;
+}
+main.angosto {
+  max-width: 28rem;
+}
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+label {
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 1px solid #98a5b1;
+  border-radius: 6px;
+}
+button {
+  align-self: flex-start;
+  padding: 9px 18px;
+  font: 600 1rem var(--texto);
+  color: #fff;
+  background: var(--teal-700);
+  border: 1px solid var(--teal-700);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.error {
+  min-height: 1.5em;
+  margin: 0;
+  color: #8c151c;
+}
+.nota {
+  margin: 0;
+  padding: 10px 14px;
+  background: #fff6e6;
+  border-left: 4px solid #c98a1b;
 }

@@ -13,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Registro público de cuentas desactivado en la configuración local.
 - Prototipo navegable de la interfaz, publicado en `/prototipo`.
 - Aplicación Next.js con TypeScript, estructura por módulos, cliente de Supabase, pruebas unitarias y portada.
+- Inicio de sesión con correo institucional, panel con los roles propios y cierre tras 30 minutos sin actividad.
 - Página 404 en español y versión de Node.js 24 fijada para el equipo local, la CI y Vercel.
 
 ### Corregido

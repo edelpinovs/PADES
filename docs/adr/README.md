@@ -5,6 +5,7 @@
 | [0001](0001-nextjs-sobre-supabase.md) | Next.js sobre Supabase | Aceptada |
 | [0002](0002-estructura-y-backlog-como-codigo.md) | Repositorio único y backlog como código | Propuesta |
 | [0003](0003-despliegue-en-vercel.md) | Despliegue en Vercel conectado a GitHub | Aceptada |
+| [0004](0004-autenticacion.md) | Autenticación y expiración por inactividad | Propuesta |
 
 Para una nueva decisión, copia [plantilla.md](plantilla.md) con el siguiente número.
 

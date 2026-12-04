@@ -34,7 +34,7 @@ Next.js (React, TypeScript) · Supabase (PostgreSQL, Auth, RLS) · GitHub Action
 | F4–F5 Construcción y demostración | mar – jun 2027 | Pendiente |
 | F6–F7 Evaluación y tesis | jun – dic 2027 | Pendiente |
 
-La base de datos tiene modelo, reglas y acceso por rol. La aplicación está inicializada (PLT-01), todavía sin inicio de sesión ni pantallas de negocio.
+La base de datos tiene modelo, reglas y acceso por rol. La aplicación permite iniciar sesión y ver los roles propios (RNF02); todavía no tiene pantallas de negocio.
 
 ## Estructura del repositorio
 
