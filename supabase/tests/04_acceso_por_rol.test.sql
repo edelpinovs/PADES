@@ -52,11 +52,9 @@ $f$;
 
 -- CA-01 · sin sesión
 select is_empty(
-  $q$ select tablename::text from pg_tables where schemaname = 'public'
-      and (has_table_privilege('anon', 'public.' || tablename, 'select')
-        or has_table_privilege('anon', 'public.' || tablename, 'insert')
-        or has_table_privilege('anon', 'public.' || tablename, 'update')
-        or has_table_privilege('anon', 'public.' || tablename, 'delete')) $q$,
+  $q$ select relname::text from pg_class
+      where relnamespace = 'public'::regnamespace and relkind in ('r', 'v', 'm')
+        and has_table_privilege('anon', oid, 'select, insert, update, delete') $q$,
   'CA-01 anon no tiene permisos sobre ninguna tabla');
 select set_config('request.jwt.claims', '', true);
 set local role anon;
