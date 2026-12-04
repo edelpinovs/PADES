@@ -1,7 +1,7 @@
 -- Límites y restricciones del esquema (RF02, RF04, RF05, RF13, RF21).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(31);
 
 -- Datos simulados
 insert into auth.users (id, email) values
@@ -30,7 +30,20 @@ select throws_ok(
 select throws_ok(
   $$ insert into public.usuario (id, nombre, correo)
      values ('00000000-0000-0000-0000-000000000003', 'Repetida', '  docente@example.test ') $$,
-  '23505', null, 'no se repite el correo con espacios en los extremos');
+  '23514', null, 'se rechaza un correo con espacios en los extremos');
+select throws_ok(
+  $$ insert into public.usuario (id, nombre, correo)
+     values ('00000000-0000-0000-0000-000000000003', 'Repetida', E'docente@example.test	') $$,
+  '23514', null, 'se rechaza un correo con tabulador');
+select throws_ok(
+  $$ insert into public.usuario (id, nombre, correo)
+     values ('00000000-0000-0000-0000-000000000003', 'Repetida', E'docente@example.test
+') $$,
+  '23514', null, 'se rechaza un correo con salto de línea');
+select throws_ok(
+  $$ insert into public.usuario (id, nombre, correo)
+     values ('00000000-0000-0000-0000-000000000003', 'Repetida', E'docente@example.test ') $$,
+  '23514', null, 'se rechaza un correo con espacio de no separación');
 
 -- RF02 · cupo y facilitador (CP-RF02-01 a 03)
 select lives_ok(
@@ -61,7 +74,42 @@ prepare dictamen(public.resultado_dictamen, boolean, text) as
      evidencia, acompanamiento, transferencia, comentarios)
   values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
           $1, true, true, true, true, true, $2, $3);
-select throws_ok($$ execute dictamen('aprobada', null, null) $$, '23502', null, 'el dictamen exige los seis criterios');
+select throws_ok(
+  $$ insert into public.dictamen
+       (accion_id, dictaminado_por, resultado, calidad, alineacion_area, evidencia, acompanamiento, transferencia)
+     values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+             'aprobada', true, true, true, true, true) $$,
+  '23502', null, 'el dictamen exige el criterio pertinencia');
+select throws_ok(
+  $$ insert into public.dictamen
+       (accion_id, dictaminado_por, resultado, pertinencia, alineacion_area, evidencia, acompanamiento, transferencia)
+     values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+             'aprobada', true, true, true, true, true) $$,
+  '23502', null, 'el dictamen exige el criterio calidad');
+select throws_ok(
+  $$ insert into public.dictamen
+       (accion_id, dictaminado_por, resultado, pertinencia, calidad, evidencia, acompanamiento, transferencia)
+     values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+             'aprobada', true, true, true, true, true) $$,
+  '23502', null, 'el dictamen exige el criterio alineacion_area');
+select throws_ok(
+  $$ insert into public.dictamen
+       (accion_id, dictaminado_por, resultado, pertinencia, calidad, alineacion_area, acompanamiento, transferencia)
+     values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+             'aprobada', true, true, true, true, true) $$,
+  '23502', null, 'el dictamen exige el criterio evidencia');
+select throws_ok(
+  $$ insert into public.dictamen
+       (accion_id, dictaminado_por, resultado, pertinencia, calidad, alineacion_area, evidencia, transferencia)
+     values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+             'aprobada', true, true, true, true, true) $$,
+  '23502', null, 'el dictamen exige el criterio acompanamiento');
+select throws_ok(
+  $$ insert into public.dictamen
+       (accion_id, dictaminado_por, resultado, pertinencia, calidad, alineacion_area, evidencia, acompanamiento)
+     values ('10000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001',
+             'aprobada', true, true, true, true, true) $$,
+  '23502', null, 'el dictamen exige el criterio transferencia');
 select throws_ok($$ execute dictamen('observada', false, '  ') $$, '23514', null, 'observada sin comentarios se rechaza');
 select lives_ok($$ execute dictamen('observada', false, 'Comentario simulado') $$, 'observada con comentarios se acepta');
 
@@ -115,6 +163,15 @@ select throws_ok(
   $$ insert into public.constancia_soporte (inscripcion_id, codigo, emitida_por)
      select '30000000-0000-0000-0000-000000000002', codigo, emitida_por from public.constancia_soporte $$,
   '23505', null, 'no se repite el código de constancia');
+select col_default_is('public', 'constancia_soporte', 'codigo', 'gen_random_uuid()',
+  'el código de constancia se genera al azar');
+insert into public.constancia_soporte (inscripcion_id, emitida_por)
+  values ('30000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000001');
+select results_eq(
+  $$ select count(distinct codigo)::int, count(*) filter (where substr(codigo::text, 15, 1) = '4')::int
+     from public.constancia_soporte $$,
+  $$ values (2, 2) $$,
+  'los códigos generados son distintos y de tipo aleatorio (UUID versión 4)');
 
 select * from finish();
 rollback;
