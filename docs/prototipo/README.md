@@ -1,6 +1,6 @@
 # Prototipo de interfaz (propuesta para F3-05)
 
-Publicado en <https://pades-azure.vercel.app/prototipo/>; la fuente es [`sitio/prototipo/index.html`](../../sitio/prototipo/index.html) y también se abre directo en el navegador. Es un solo archivo, con datos simulados que viven solo mientras la página está abierta. Preliminar hasta el recorrido E1.
+Publicado en <https://pades-azure.vercel.app/prototipo/>; la fuente es [`public/prototipo/index.html`](../../public/prototipo/index.html) y también se abre directo en el navegador. Es un solo archivo, con datos simulados que viven solo mientras la página está abierta. Preliminar hasta el recorrido E1.
 
 ## Recorrido por escenario
 

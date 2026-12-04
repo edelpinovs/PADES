@@ -34,13 +34,13 @@ Next.js (React, TypeScript) · Supabase (PostgreSQL, Auth, RLS) · GitHub Action
 | F4–F5 Construcción y demostración | mar – jun 2027 | Pendiente |
 | F6–F7 Evaluación y tesis | jun – dic 2027 | Pendiente |
 
-Todavía no hay código de aplicación: la construcción inicia en el Sprint 0 (8 de marzo de 2027).
+La base de datos tiene modelo, reglas y acceso por rol. La aplicación está inicializada (PLT-01), todavía sin inicio de sesión ni pantallas de negocio.
 
 ## Estructura del repositorio
 
 ```
 .github/      plantillas de issues y PR, CI, Dependabot
-sitio/        página de inicio publicada en Vercel hasta que exista la aplicación
+public/       archivos estáticos, incluido el prototipo de interfaz
 docs/         ADR, arquitectura, requisitos, diagnóstico, evaluación, actas, bitácora
 src/          aplicación Next.js, organizada por módulo
 supabase/     migraciones, pruebas RLS y datos simulados
@@ -48,6 +48,18 @@ tests/        pruebas de extremo a extremo y de desempeño
 tools/github/ backlog como código y scripts de publicación
 wiki/         fuente de la wiki de GitHub
 ```
+
+## Ejecutar en local
+
+Requiere Node.js 22.12 o posterior.
+
+```sh
+npm ci
+cp .env.example .env.local   # solo si vas a conectar con Supabase
+npm run dev                  # http://localhost:3000
+```
+
+Antes de abrir un pull request: `npm run lint`, `npm run typecheck`, `npm test` y `npm run build`.
 
 ## Para dirección de tesis y cliente
 
