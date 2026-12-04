@@ -1,4 +1,9 @@
 import type { NextConfig } from "next";
+import { rechazarClaveSecreta } from "./src/lib/supabase/entorno";
+
+// Next.js copia las variables NEXT_PUBLIC_ en los archivos del navegador al compilar:
+// una clave secreta debe detener la compilación antes de publicarse.
+rechazarClaveSecreta(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

@@ -22,6 +22,13 @@ function esClaveSecreta(clave: string): boolean {
   }
 }
 
+// La clave secreta omite las políticas RLS: nunca debe usarse como clave pública.
+export function rechazarClaveSecreta(clavePublica = ""): void {
+  if (esClaveSecreta(clavePublica.trim())) {
+    throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY contiene una clave secreta.");
+  }
+}
+
 export function leerEntornoSupabase(variables: Variables = variablesDelProceso()): EntornoSupabase {
   const url = variables.url?.trim();
   const clavePublica = variables.clavePublica?.trim();
@@ -30,9 +37,6 @@ export function leerEntornoSupabase(variables: Variables = variablesDelProceso()
       "Faltan NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_ANON_KEY (ver .env.example).",
     );
   }
-  // La clave secreta omite las políticas RLS: nunca debe usarse como clave pública.
-  if (esClaveSecreta(clavePublica)) {
-    throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY contiene una clave secreta.");
-  }
+  rechazarClaveSecreta(clavePublica);
   return { url, clavePublica };
 }
