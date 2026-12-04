@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: detect
-        run: echo "db=$([ -f supabase/config.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+        run: echo "db=$([ -f supabase/config.jsonc ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - if: steps.detect.outputs.db == 'true'
         uses: supabase/setup-cli@v3
         with: { version: latest }
