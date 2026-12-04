@@ -22,7 +22,7 @@ erDiagram
   inscripcion ||--o| calificacion : obtiene
   grupo ||--o| reporte_final : cierra
   accion_formativa ||--o| solicitud_constancias : integra
-  inscripcion ||--o| constancia_soporte : genera
+  inscripcion ||--o{ constancia_soporte : genera
 ```
 
 ## Catálogos
@@ -47,6 +47,7 @@ erDiagram
 | Acredita con 80 o más (RF07) | columna generada `calificacion.acreditado` |
 | Dictamen observado con comentarios (RF04) | `check` en `dictamen` |
 | Código de constancia no adivinable (RF13) | `uuid` aleatorio |
+| Una sola constancia vigente por inscripción (RF13) | índice único parcial sobre las no anuladas |
 
 ## Pendiente
 
