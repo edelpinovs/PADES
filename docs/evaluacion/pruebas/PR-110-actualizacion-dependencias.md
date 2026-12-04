@@ -67,3 +67,19 @@ Dependabot rehízo el cambio sobre `main`. Se comparó el archivo de bloqueo y s
 El conflicto desapareció. **H19 sigue:** la regeneración mantiene el retroceso de `vite`.
 
 **Dictamen actualizado:** se puede fusionar. H19 no rompe ninguna comprobación; si se quiere conservar `vite` 8.4.1, hay que esperar a que Dependabot lo resuelva o actualizar el archivo de bloqueo en un cambio aparte.
+
+## Tras la fusión (`0c8cb57`)
+
+El #110 se fusionó el 4 de diciembre de 2026 a las 18:47 UTC. El contenido de `main` es el mismo que el del commit regenerado (`git diff 360eb02 0c8cb57` no muestra cambios).
+
+| Comprobación | Resultado |
+|---|---|
+| [CI de `main`](https://github.com/edelpinovs/PADES/actions/runs/47401450773) | **PASS**: Node.js 24.22.3, sin vulnerabilidades reportadas, 21 pruebas unitarias y 144 de base de datos; backlog pasa |
+| Despliegue de Vercel del commit | terminado |
+| Producción: `/` y `/prototipo` | 200 |
+| Producción: `/prototipo/` | 308 |
+| Producción: `/no-existe` | 404, con la página en español del #111 |
+
+Las consultas a producción comprueban que el sitio responde; ninguna página usa `supabase-js`, que sigue sin probarse contra un proyecto real.
+
+**Estado de H19:** abierta. `main` quedó con `vite` 8.4.0.
