@@ -26,3 +26,4 @@ RNF02 pide inicio de sesión con correo institucional y sesiones que expiren por
 - Una pantalla abierta sigue visible hasta la siguiente solicitud.
 - Quedan fuera la recuperación y el cambio de contraseña y el alta de cuentas.
 - Cada ruta privada nueva debe agregarse al `matcher` de `proxy.ts`.
+- Una acción de servidor enviada sin sesión vigente no se redirige en `proxy.ts`: se ejecuta sin las cookies de sesión. Toda acción privada debe comprobar la sesión y redirigir a `/ingresar`; sin sesión, RLS no entrega datos. En ese caso no se muestra el aviso de cierre por inactividad.
