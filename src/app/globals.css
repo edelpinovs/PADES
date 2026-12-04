@@ -1,0 +1,133 @@
+/* Pauta visual descrita en docs/prototipo/README.md. */
+:root {
+  --azul-900: #002d4b;
+  --azul-700: #00427b;
+  --azul-500: #265986;
+  --teal-700: #0f6f86;
+  --oro: #fdcf85;
+  --tinta: #222a33;
+  --gris-300: #cfd6dd;
+  --gris-100: #f3f5f7;
+  --pie: #3f4f59;
+  --titulo: var(--fuente-titulo), "Arial Narrow", Arial, sans-serif;
+  --texto: var(--fuente-texto), system-ui, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--gris-100);
+  color: var(--tinta);
+  font: 16px/1.5 var(--texto);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titulo);
+  line-height: 1.2;
+}
+h2,
+h3 {
+  color: var(--azul-900);
+}
+a {
+  color: var(--azul-500);
+}
+:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 2px;
+}
+.franja {
+  margin: 0;
+  padding: 6px 16px;
+  background: #000;
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: linear-gradient(var(--azul-700), var(--azul-900));
+  color: #fff;
+}
+.encabezado p {
+  margin: 0;
+}
+.encabezado b {
+  display: block;
+  font: 700 1.45rem var(--titulo);
+  letter-spacing: 1px;
+}
+.sello {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  font: 700 1.05rem var(--titulo);
+}
+.banda {
+  padding: 12px 24px;
+  background: var(--teal-700);
+  color: #fff;
+}
+.banda h1 {
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+.banda p {
+  margin: 2px 0 0;
+}
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.enlaces a {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gris-300);
+}
+.rejilla {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.tarjeta {
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--gris-300);
+  border-top: 4px solid var(--teal-700);
+  border-radius: 8px;
+}
+.tarjeta p {
+  margin: 6px 0 0;
+}
+.pie {
+  padding: 16px 24px;
+  background: var(--pie);
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}

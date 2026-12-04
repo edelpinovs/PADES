@@ -12,6 +12,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Matriz de acceso aprobada, políticas RLS por rol y Centro, operaciones controladas y verificación pública de constancias.
 - Registro público de cuentas desactivado en la configuración local.
 - Prototipo navegable de la interfaz, publicado en `/prototipo`.
+- Aplicación Next.js con TypeScript, estructura por módulos, cliente de Supabase, pruebas unitarias y portada.
 
 ### Corregido
 - El correo de usuario ya no puede repetirse con otras mayúsculas o con espacios en los extremos.

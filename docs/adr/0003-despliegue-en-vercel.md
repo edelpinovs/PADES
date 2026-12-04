@@ -21,3 +21,8 @@ Hasta el Sprint 0 se publica solo la página estática de `sitio/`, configurada 
 - El despliegue de Vercel y la CI de GitHub Actions son comprobaciones independientes: Vercel no espera a la CI. Con la protección de `main` (tras el Sprint 0) solo llegará a producción lo que la haya aprobado.
 - Al crear la aplicación Next.js (Sprint 0) se elimina `vercel.json` o se actualiza, y se retira `sitio/`.
 - Las claves de Supabase se configuran como variables de entorno en Vercel; nunca en el repositorio. Las vistas previas usan solo datos simulados.
+
+## Actualización (PLT-01)
+
+Con la aplicación inicializada, Vercel construye Next.js (`vercel.json` solo declara el framework). Se retiró `sitio/`: la portada pasó a `src/app/` y el prototipo a `public/prototipo/`, que conserva la URL `/prototipo`.
+

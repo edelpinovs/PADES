@@ -31,3 +31,6 @@ Thumbs.db
 
 # Configuración local de herramientas
 .claude/
+
+# Generado por Next.js
+next-env.d.ts
