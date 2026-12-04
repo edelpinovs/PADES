@@ -41,6 +41,7 @@ erDiagram
 | Mínimo 20 horas (RF02) | `check` en `accion_formativa.horas` |
 | Cupo de 20 a 30, o justificación (RF02) | `check` en `grupo` |
 | Un facilitador por grupo (RF02) | `grupo.facilitador_id` obligatorio |
+| Una persona por correo, sin distinguir mayúsculas ni espacios en los extremos (RF05) | índice único sobre `lower(btrim(correo))` |
 | Sin inscripciones duplicadas (RF05) | `unique (grupo_id, docente_id)` |
 | Acredita con 80 o más (RF07) | columna generada `calificacion.acreditado` |
 | Dictamen observado con comentarios (RF04) | `check` en `dictamen` |

@@ -8,3 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Estructura del repositorio, documentación base, wiki y backlog como código.
 - Configuración de Supabase, conexión documentada con el proyecto alojado y prueba de RLS en el esquema público.
 - Modelo de datos inicial con RLS activada y catálogos de 6 áreas, 25 saberes y 5 tipos de acción.
+- Pruebas de restricciones del esquema y de acceso denegado sin políticas.
+
+### Corregido
+- El correo de usuario ya no puede repetirse con otras mayúsculas o con espacios en los extremos.
