@@ -50,7 +50,6 @@ erDiagram
 
 ## Pendiente
 
-- Políticas RLS por rol y Centro (F3-03). Hoy todas las tablas tienen RLS activada y ninguna política.
-- Reglas que requieren funciones o disparadores: cupo máximo al inscribir (RF05), constancia solo para acreditados (RF13), bloqueo del reporte validado (RF09) y bitácora (RF22).
+- Políticas de Storage, bitácora (RF22) e historial de calificaciones. Los permisos por rol están en la [matriz de acceso](matriz-de-acceso.md).
 - Por confirmar en E1: las reglas permiten, con justificación, más de un facilitador; RF02 exige exactamente uno y el esquema sigue a RF02.
 - Por confirmar en E1: el mínimo de 20 horas corresponde a la Modalidad A. El modelo de la CGAI admite acciones breves acumulables, que el esquema no representa.
