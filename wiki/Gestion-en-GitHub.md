@@ -8,16 +8,19 @@
 
 Status · Fase · Sprint · MoSCoW · Módulo · Objetivo · Puntos · Inicio · Fin
 
-## Vistas (se crean a mano en la interfaz)
+## Vistas
 
-| Vista | Diseño | Configuración |
-|---|---|---|
-| Tablero del sprint | Board | columnas por Status; filtro `sprint:S1` (el vigente) |
-| Backlog priorizado | Table | agrupar por MoSCoW; mostrar Puntos y Módulo; filtro `-status:Hecho` |
-| Roadmap | Roadmap | fechas Inicio y Fin; agrupar por Fase |
-| Por objetivo | Table | agrupar por Objetivo |
-| Bloqueos externos | Table | filtro `label:dependencia-externa -status:Hecho` |
-| Defectos | Table | filtro `label:tipo:defecto`; ordenar por severidad |
+[Abrir el tablero](https://github.com/users/edelpinovs/projects/3)
+
+| Vista | Diseño | Filtro o configuración | Estado |
+|---|---|---|---|
+| Pendiente inmediato | Board | Listo, En progreso, En revisión y Bloqueado | creada |
+| Tablero del sprint | Board | `sprint:S0`; cambiar al sprint vigente en cada planeación | creada |
+| Backlog priorizado | Table | `-status:Hecho`; falta agrupar por MoSCoW | creada |
+| Roadmap | Roadmap | fechas Inicio y Fin | creada |
+| Bloqueos externos | Table | `label:dependencia-externa -status:Hecho` | creada |
+| Por objetivo | Table | agrupar por Objetivo | por crear |
+| Defectos | Table | `label:tipo:defecto` | crear con el primer defecto |
 
 ## Automatizaciones (Project → Workflows)
 
