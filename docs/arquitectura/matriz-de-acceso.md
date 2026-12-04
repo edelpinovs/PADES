@@ -1,6 +1,6 @@
 # Matriz de acceso rol × operación × Centro (F3-03)
 
-**Estado: aprobada el 3 de diciembre de 2026**, con las recomendaciones de D1 a D12. Sigue siendo preliminar hasta la validación E1. Se implementa en las migraciones `000400` y `000500` y se prueba en [`04_acceso_por_rol`](../../supabase/tests/04_acceso_por_rol.test.sql).
+**Estado: aprobada el 3 de diciembre de 2026**, con las recomendaciones de D1 a D12. Sigue siendo preliminar hasta la validación E1. Se implementa en las migraciones `000400` a `000600` y se prueba en [`04_acceso_por_rol`](../../supabase/tests/04_acceso_por_rol.test.sql).
 
 Fuentes: criterios de [RF01 a RF22](../../wiki/Requisitos.md), [Roles y permisos](../../wiki/Roles-y-permisos.md) y el [modelo de datos](modelo-de-datos.md). Lo marcado con **D1 a D12** son decisiones tomadas que E1 puede cambiar.
 
@@ -64,8 +64,8 @@ RLS decide qué filas se tocan, pero no basta para limitar columnas ni transicio
 | Adjuntar planeación | instructor de la acción | solo cambia ruta y fecha |
 | Enviar a validación | responsable del Centro | estado de origen; la fecha de inicio no ha pasado (CP-RF04-04) |
 | Dictaminar | CGAI | crea el dictamen y cambia el estado en una sola transacción |
-| Inscribir | responsable del Centro | acción aprobada, cupo (CP-RF05-03) |
-| Enviar, validar o devolver el reporte | instructor / responsable | sin calificaciones pendientes; no valida quien lo envió |
+| Inscribir | responsable del Centro | acción aprobada, cupo (CP-RF05-03), reporte sin enviar ni validar |
+| Enviar, validar o devolver el reporte | instructor / responsable | sin calificaciones pendientes al enviar ni al validar; no valida quien lo envió |
 | Emitir constancia | responsable del Centro | participante acreditado y reporte validado |
 | Verificar constancia | `anon` | devuelve solo datos mínimos o «no encontrada» (D10) |
 | Buscar docente para inscribir | responsable | coincidencia exacta por correo; devuelve nombre e identificador |
