@@ -22,7 +22,7 @@ Roles: docente, instructor, responsable PADES (su Centro) y CGAI (toda la Red).
 
 ## Tecnología
 
-Next.js (React, TypeScript) · Supabase (PostgreSQL, Auth, RLS) · GitHub Actions. Ver [ADR-0001](docs/adr/0001-nextjs-sobre-supabase.md).
+Next.js (React, TypeScript) · Supabase (PostgreSQL, Auth, RLS) · GitHub Actions · Vercel ([sitio](https://pades-azure.vercel.app)). Ver [ADR-0001](docs/adr/0001-nextjs-sobre-supabase.md).
 
 ## Estado
 
@@ -40,6 +40,7 @@ Todavía no hay código de aplicación: la construcción inicia en el Sprint 0 (
 
 ```
 .github/      plantillas de issues y PR, CI, Dependabot
+sitio/        página de inicio publicada en Vercel hasta que exista la aplicación
 docs/         ADR, arquitectura, requisitos, diagnóstico, evaluación, actas, bitácora
 src/          aplicación Next.js, organizada por módulo
 supabase/     migraciones, pruebas RLS y datos simulados
