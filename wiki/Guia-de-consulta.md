@@ -15,7 +15,7 @@ Esta guía es para quien **revisa** el proyecto. Todo se puede leer en el navega
 | ¿Qué puede salir mal? | [Riesgos](Riesgos) |
 | ¿Cómo se sabrá si funciona? | [Evaluación](Evaluacion) y [protocolo](https://github.com/edelpinovs/PADES/blob/main/docs/evaluacion/protocolo-de-evaluacion.md) |
 | ¿Qué decisiones técnicas se tomaron? | [Decisiones (ADR)](https://github.com/edelpinovs/PADES/tree/main/docs/adr) |
-| ¿Dónde se verá el sistema? | [Sitio en Vercel](https://pades-azure.vercel.app) (por ahora solo la página de inicio) |
+| ¿Cómo se verá el sistema? | [Prototipo de interfaz](https://pades-azure.vercel.app/prototipo/), con datos simulados |
 | ¿Qué cambió en cada versión? | [CHANGELOG](https://github.com/edelpinovs/PADES/blob/main/CHANGELOG.md) |
 
 ## Cómo leer el avance

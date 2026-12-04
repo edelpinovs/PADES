@@ -11,6 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Pruebas de restricciones del esquema y de acceso denegado sin políticas.
 - Matriz de acceso aprobada, políticas RLS por rol y Centro, operaciones controladas y verificación pública de constancias.
 - Registro público de cuentas desactivado en la configuración local.
+- Prototipo navegable de la interfaz, publicado en `/prototipo`.
 
 ### Corregido
 - El correo de usuario ya no puede repetirse con otras mayúsculas o con espacios en los extremos.
