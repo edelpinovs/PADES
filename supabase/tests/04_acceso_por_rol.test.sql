@@ -228,6 +228,59 @@ select throws_ok($q$ insert into public.area (id, nombre) values (99, 'Área sim
 update public.area set nombre = 'Cambiada' where id = 1;
 select is((select nombre from public.area where id = 1), 'Pedagógica-didáctica', 'CA-25 un responsable no modifica catálogos');
 
+-- H8 · inscripción y validación según el estado del reporte. Cada caso usa su propio grupo.
+reset role;
+insert into public.accion_formativa
+  (id, centro_id, tipo_accion_id, area_id, titulo, horas, modalidad, fecha_inicio, fecha_fin, estado, creada_por)
+select ('10000000-0000-0000-0000-0000000000' || n)::uuid, 901, 1, 1, 'Acción simulada ' || n, 20, 'virtual',
+       '2027-03-01', '2027-03-31', 'aprobada', '00000000-0000-0000-0000-000000000002'
+from unnest(array['21', '22', '23', '24']) n;
+insert into public.grupo (id, accion_id, nombre, facilitador_id, cupo)
+select ('20000000-0000-0000-0000-0000000000' || n)::uuid, ('10000000-0000-0000-0000-0000000000' || n)::uuid,
+       'G' || n, '00000000-0000-0000-0000-000000000004', 25
+from unnest(array['21', '22', '23', '24']) n;
+insert into public.inscripcion (grupo_id, docente_id)
+values ('20000000-0000-0000-0000-000000000021', '00000000-0000-0000-0000-000000000006');
+insert into public.reporte_final (grupo_id, estado, enviado_en, enviado_por, validado_por, validado_en)
+select ('20000000-0000-0000-0000-0000000000' || n)::uuid, e::public.estado_reporte, now(),
+       '00000000-0000-0000-0000-000000000004', v::uuid, case when v is not null then now() end
+from (values ('21', 'enviado', null), ('22', 'enviado', null),
+             ('23', 'validado', '00000000-0000-0000-0000-000000000002'), ('24', 'devuelto', null)) t(n, e, v);
+
+select pg_temp.como(2);
+select throws_ok($q$ select public.validar_reporte('20000000-0000-0000-0000-000000000021') $q$,
+  '23514', null, 'H8 no se valida un reporte con calificaciones pendientes');
+select throws_ok($q$ select public.inscribir('20000000-0000-0000-0000-000000000022', '00000000-0000-0000-0000-000000000006') $q$,
+  '23514', null, 'H8 no se inscribe con el reporte enviado');
+select throws_ok($q$ select public.inscribir('20000000-0000-0000-0000-000000000023', '00000000-0000-0000-0000-000000000006') $q$,
+  '23514', null, 'H8 no se inscribe con el reporte validado');
+select lives_ok($q$ select public.inscribir('20000000-0000-0000-0000-000000000024', '00000000-0000-0000-0000-000000000006') $q$,
+  'con el reporte devuelto sí se inscribe');
+
+-- RF09 · salida de un reporte enviado con pendientes: devolver, calificar y reenviar (grupo G21).
+reset role; select pg_temp.como(4);
+select throws_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000021', 'Observación simulada') $q$,
+  '42501', null, 'quien envió no devuelve su reporte');
+reset role; select pg_temp.como(2);
+select throws_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000021', '  ') $q$,
+  '23514', null, 'la devolución exige observaciones');
+select lives_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000021', 'Observación simulada') $q$,
+  'el responsable devuelve el reporte');
+select results_eq(
+  $q$ select estado::text, observaciones from public.reporte_final
+      where grupo_id = '20000000-0000-0000-0000-000000000021' $q$,
+  $q$ values ('devuelto'::text, 'Observación simulada'::text) $q$,
+  'el reporte queda devuelto con sus observaciones');
+reset role; select pg_temp.como(4);
+select lives_ok($q$ insert into public.calificacion (inscripcion_id, valor)
+  select id, 85 from public.inscripcion where grupo_id = '20000000-0000-0000-0000-000000000021' $q$,
+  'tras la devolución se capturan las calificaciones pendientes');
+select lives_ok($q$ select public.enviar_reporte('20000000-0000-0000-0000-000000000021') $q$,
+  'el reporte devuelto se reenvía');
+reset role; select pg_temp.como(2);
+select lives_ok($q$ select public.validar_reporte('20000000-0000-0000-0000-000000000021') $q$,
+  'el reporte reenviado y completo se valida');
+
 reset role;
 select * from finish();
 rollback;

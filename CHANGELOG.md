@@ -15,3 +15,4 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ### Corregido
 - El correo de usuario ya no puede repetirse con otras mayúsculas o con espacios en los extremos.
 - El correo de usuario no admite espacios en blanco, tabuladores ni saltos de línea.
+- No se puede inscribir con el reporte del grupo enviado o validado, ni validar un reporte con calificaciones pendientes.
