@@ -136,3 +136,13 @@ Se mantiene: el criterio de PLT-01 se cumple y **H14 conviene corregirla antes d
 **Límites:** solo se revisa `NEXT_PUBLIC_SUPABASE_ANON_KEY`; una clave secreta puesta en otra variable no detiene la compilación. Se reconocen los formatos `sb_secret_` y JWT con rol `service_role`. Las pruebas de H17 comprueban lo que declara la configuración, no las respuestas de un servidor.
 
 **Dictamen actualizado:** H14 ya no impide fusionar. Quedan H15, H16 y H18, de severidad baja. La corrección y esta revisión son del mismo asistente.
+
+## Corrección de H15 y H16
+
+4 de diciembre de 2026, en el [PR #111](https://github.com/edelpinovs/PADES/pull/111), porque el #109 ya estaba fusionado. Las 4 pruebas nuevas fallaron antes del cambio y pasan después.
+
+- **H15, corregida:** [`not-found.tsx`](../../../src/app/not-found.tsx) muestra la página en español. En el build local, `/no-existe` responde 404 con título «Página no encontrada · PADES». No se revisó en la vista previa de Vercel.
+- **H16, corregida:** [`.nvmrc`](../../../.nvmrc) fija Node.js 24; la CI lo lee (usó 24.22.3) y `engines` declara `24.x`. El registro del despliegue de `ea648ce` en Vercel muestra el paso de `26.x` a `24.x`: antes Vercel compilaba con una versión mayor distinta de la de la CI (22) y de la del equipo local (24).
+- [CI de `ea648ce`](https://github.com/edelpinovs/PADES/actions/runs/47389418815): 21 pruebas unitarias; base de datos, backlog y Vercel pasan.
+
+La configuración del proyecto en Vercel sigue en `26.x`; `engines` tiene prioridad y Vercel lo avisa en cada despliegue. Queda H18. La corrección y esta revisión son del mismo asistente.
