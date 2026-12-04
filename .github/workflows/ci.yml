@@ -30,7 +30,7 @@ jobs:
       - id: detect
         run: echo "app=$([ -f package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - if: steps.detect.outputs.app == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm }
       - if: steps.detect.outputs.app == 'true'
         run: |
