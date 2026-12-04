@@ -52,3 +52,43 @@ describe("proxy de rutas privadas", () => {
     expect(auth.getUser).not.toHaveBeenCalled();
   });
 });
+
+// Una redirección HTML rompe la pantalla cuando la petición es una acción de servidor (H21).
+describe("proxy ante una acción de servidor sin sesión vigente", () => {
+  const vencida = String(Date.now() - (MINUTOS_DE_INACTIVIDAD + 1) * 60_000);
+
+  function accion(marca: string, metodo = "POST", cabecera: Record<string, string> = { "next-action": "ficticia" }) {
+    const cookie = `sb-ficticio-auth-token=x; ${COOKIE_DE_ACTIVIDAD}=${marca}; otra=1`;
+    return new NextRequest("https://pades.ejemplo/panel", { method: metodo, headers: { cookie, ...cabecera } });
+  }
+
+  function comprobarPasoSinSesion(respuesta: Awaited<ReturnType<typeof proxy>>) {
+    expect(respuesta.headers.get("location")).toBeNull();
+    expect(respuesta.headers.get("x-middleware-next")).toBe("1");
+    // La acción recibe la petición sin las cookies de sesión.
+    expect(respuesta.headers.get("x-middleware-override-headers")).toContain("cookie");
+    expect(respuesta.headers.get("x-middleware-request-cookie")).toBe("otra=1");
+    // Y el navegador las borra.
+    expect(respuesta.cookies.get("sb-ficticio-auth-token")?.value).toBe("");
+    expect(respuesta.cookies.get(COOKIE_DE_ACTIVIDAD)?.value).toBe("");
+  }
+
+  it("con la sesión vencida la cierra y deja que la acción responda", async () => {
+    const respuesta = await proxy(accion(vencida));
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: "local" });
+    comprobarPasoSinSesion(respuesta);
+  });
+
+  it("sin sesión deja que la acción responda, sin cookies", async () => {
+    auth.getUser.mockResolvedValue({ data: { user: null } });
+    comprobarPasoSinSesion(await proxy(accion(String(Date.now()))));
+  });
+
+  it.each([
+    ["un formulario sin JavaScript", "POST", {}],
+    ["una lectura con la cabecera", "GET", { "next-action": "ficticia" }],
+  ])("sigue redirigiendo %s", async (_caso, metodo, cabecera) => {
+    const respuesta = await proxy(accion(vencida, metodo, cabecera));
+    expect(respuesta.status).toBe(303);
+  });
+});
