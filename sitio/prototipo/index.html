@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PADES · Prototipo de interfaz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --negro:#000;--azul-900:#002d4b;--azul-700:#00427b;--azul-500:#265986;
+  --teal:#148ba6;--teal-700:#0f6f86;--teal-50:#e6f4f7;
+  --guinda:#b12028;--guinda-50:#fbeaeb;--olivo:#5c6526;--olivo-50:#f0f2e2;
+  --oro:#fdcf85;--oro-50:#fff6e6;--oro-900:#6b4a0c;
+  --tinta:#222a33;--gris-600:#56626d;--gris-300:#cfd6dd;--gris-100:#f3f5f7;--pie:#3f4f59;--blanco:#fff;
+  --r:8px;--sombra:0 1px 2px rgba(0,45,75,.08),0 4px 14px rgba(0,45,75,.06);
+  --titulo:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--texto:"Source Sans 3",system-ui,Segoe UI,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gris-100);color:var(--tinta);font:16px/1.5 var(--texto)}
+h1,h2,h3{font-family:var(--titulo);line-height:1.2;margin:0}
+h2{font-size:1.15rem;color:var(--azul-900)}h3{font-size:1rem;color:var(--azul-900)}
+a{color:var(--azul-500)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.franja{background:var(--negro);color:#fff;font-size:.8rem;padding:6px 20px;text-align:center}
+header{background:linear-gradient(var(--azul-700),var(--azul-900));color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 24px}
+.marca{display:flex;gap:12px;align-items:center}
+.sello{width:46px;height:46px;border-radius:10px;border:2px solid #fff;display:grid;place-items:center;font:700 1.05rem var(--titulo);letter-spacing:.5px}
+.marca b{display:block;font:700 1.45rem var(--titulo);letter-spacing:1px}
+.marca span{font-size:.85rem;opacity:.9}
+.sesion{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sesion select{width:auto}
+.banda{background:var(--teal-700);color:#fff;padding:12px 24px}
+.banda h1{font-size:1.35rem;text-transform:uppercase;letter-spacing:.4px}
+.banda p{margin:2px 0 0;font-size:.9rem}
+.marco{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:60vh}
+nav{background:var(--azul-900);padding:14px 0}
+nav a{display:block;color:#fff;text-decoration:none;padding:10px 22px;font:600 .98rem var(--titulo);border-left:4px solid transparent;text-transform:uppercase}
+nav a:hover{background:var(--azul-700)}
+nav a[aria-current]{background:var(--azul-700);border-left-color:var(--oro)}
+main{padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.tarjeta{background:var(--blanco);border:1px solid var(--gris-300);border-radius:var(--r);box-shadow:var(--sombra);padding:18px 20px}
+.tarjeta>h2{margin-bottom:12px}
+.rejilla{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.dato{border-top:4px solid var(--teal)}
+.dato strong{display:block;font:700 2rem var(--titulo);color:var(--azul-900);font-variant-numeric:tabular-nums}
+.dato.alerta{border-top-color:var(--guinda)}.dato.aviso{border-top-color:#c98a1b}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{background:var(--azul-900);color:#fff;text-align:left;font:600 .85rem var(--titulo);text-transform:uppercase;padding:9px 12px;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--gris-300);vertical-align:middle}
+tbody tr:hover{background:var(--teal-50)}
+.estado{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700;white-space:nowrap;background:var(--gris-100);border:1px solid var(--gris-300)}
+.ok{background:var(--olivo-50);color:var(--olivo);border-color:#c8ce9f}
+.mal{background:var(--guinda-50);color:#8c151c;border-color:#ebb9bc}
+.pend{background:var(--oro-50);color:var(--oro-900);border-color:var(--oro)}
+.info{background:var(--teal-50);color:#0b5668;border-color:#b3dce4}
+button,.boton{font:600 .95rem var(--texto);border:1px solid var(--teal-700);background:var(--teal-700);color:#fff;border-radius:6px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.boton:hover{background:var(--azul-700);border-color:var(--azul-700)}
+button.sec,.boton.sec{background:#fff;color:var(--azul-700);border-color:var(--azul-500)}
+button.sec:hover,.boton.sec:hover{background:var(--teal-50)}
+button.peligro{background:var(--guinda);border-color:var(--guinda)}
+button:disabled{background:#9aa5ae;border-color:#9aa5ae;cursor:not-allowed}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #98a5b1;border-radius:6px;background:#fff;color:var(--tinta)}
+#titulo:focus{outline:none}
+input[type=checkbox]{width:auto;margin-right:8px}
+.campos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.error{color:#8c151c;font-size:.85rem;margin-top:3px}
+.nota{border-left:4px solid var(--teal);background:var(--teal-50);padding:10px 14px;border-radius:0 6px 6px 0;font-size:.93rem}
+.nota.pend{border-color:#c98a1b;background:var(--oro-50)}.nota.mal{border-color:var(--guinda);background:var(--guinda-50)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--gris-300)}
+.lista li:last-child{border:0}
+.barra{display:grid;grid-template-columns:minmax(130px,230px) 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:.92rem}
+.barra i{display:block;height:14px;background:var(--gris-100);border-radius:4px;overflow:hidden}
+.barra i b{display:block;height:100%;background:var(--teal-700)}
+.pasos{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 4px;font-size:.85rem}
+.pasos li{padding:4px 12px;border-radius:99px;background:#fff;border:1px solid var(--gris-300)}
+.pasos li.hecho{background:var(--azul-900);color:#fff;border-color:var(--azul-900)}
+.constancia{border:2px solid var(--azul-900);border-top:10px solid var(--azul-900);border-radius:var(--r);background:#fff;padding:22px;display:flex;gap:22px;flex-wrap:wrap;justify-content:space-between}
+.qr{width:112px;height:112px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/16px 16px;border:6px solid #fff;outline:1px solid var(--gris-300)}
+footer{background:var(--pie);color:#fff;padding:18px 24px;font-size:.85rem}
+.aviso-flotante{position:fixed;right:16px;bottom:16px;left:16px;max-width:420px;margin-left:auto;background:var(--azul-900);color:#fff;padding:12px 16px;border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.25);border-left:5px solid var(--oro)}
+@media(max-width:760px){.marco{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;padding:0}nav a{white-space:nowrap;border-left:0;border-bottom:4px solid transparent;padding:11px 14px}nav a[aria-current]{border-bottom-color:var(--oro)}main{padding:16px}header,.banda{padding-left:16px;padding-right:16px}.barra{grid-template-columns:1fr 52px}.barra span{grid-column:1/-1}}
+@media print{.franja,nav,header,footer,.acciones{display:none}.marco{display:block}}
+</style>
+</head>
+<body>
+<div class="franja">Prototipo académico de tesis · datos simulados · no es un sitio oficial de la Universidad de Guadalajara ni sustituye a SICAT</div>
+<header>
+  <div class="marca"><div class="sello" aria-hidden="true">PD</div><div><b>PADES</b><span>Gestión de la formación docente · CUValles (propuesta)</span></div></div>
+  <div class="sesion"><label for="rol" style="margin:0">Ver como</label>
+    <select id="rol"><option value="resp">Responsable PADES</option><option value="cgai">CGAI</option><option value="inst">Instructor</option><option value="doc">Docente</option><option value="pub">Sin sesión (verificación)</option></select></div>
+</header>
+<div class="banda"><h1 id="titulo" tabindex="-1"></h1><p id="subtitulo"></p></div>
+<div class="marco"><nav id="menu" aria-label="Principal"></nav><main id="vista"></main></div>
+<footer>PADES · Sistema web para la gestión del Programa para la Actualización y el Desarrollo Profesional Docente. Las constancias oficiales las expide la CGAI.</footer>
+<div id="aviso" class="aviso-flotante" role="status" hidden></div>
+<script>
+const AREAS=["Pedagógica-didáctica","Disciplinar y de investigación","Cultura digital","Bienestar socioemocional","Internacionalización","Compromiso y relevancia social"];
+const S={rol:"resp",
+ acciones:[
+  {id:1,t:"Diseño de secuencias didácticas",a:0,h:40,e:"aprobada",i:"2027-03-01"},
+  {id:2,t:"Investigación educativa aplicada",a:1,h:30,e:"en validación",i:"2027-04-05"},
+  {id:3,t:"Recursos digitales accesibles",a:2,h:20,e:"borrador",i:"2027-05-10"}],
+ crit:[false,false,false,false,false,false],
+ insc:["Docente 01","Docente 02","Docente 03"],
+ notas:{"Docente 01":92,"Docente 02":79,"Docente 03":""},
+ reporte:"borrador",
+ evid:[{n:"Secuencia didáctica.pdf",d:"Docente 01",e:"aceptada",r:"Cumple los criterios."},{n:"Rúbrica de evaluación.pdf",d:"Docente 01",e:"pendiente",r:""}],
+ consta:{},solicitud:false};
+const MENU={
+ resp:[["inicio","Inicio"],["acciones","Acciones"],["nueva","Registrar"],["inscripciones","Inscripciones"],["reporte","Reporte final"],["expediente","Expediente"],["constancias","Constancias"],["sicat","SICAT"],["reportes","Reportes"]],
+ cgai:[["inicio","Inicio"],["validacion","Validación"],["constancias","Constancias"],["reportes","Reportes"],["admin","Usuarios y catálogos"]],
+ inst:[["inicio","Inicio"],["planeacion","Planeación"],["revision","Evidencias"],["calificaciones","Calificaciones"],["reporte","Reporte final"]],
+ doc:[["inicio","Inicio"],["evidencias","Mis evidencias"],["trayecto","Mi trayecto"],["constancias","Mis constancias"]],
+ pub:[["verificar","Verificar constancia"]]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tag=e=>`<span class="estado ${({aprobada:"ok",aceptada:"ok",validado:"ok",acreditado:"ok",vigente:"ok",observada:"mal","no acreditado":"mal",vencido:"mal","en validación":"pend",pendiente:"pend",enviado:"pend","por vencer":"pend",devuelto:"mal",borrador:""})[e]??"info"}">${e}</span>`;
+const card=(t,b)=>`<section class="tarjeta">${t?`<h2>${t}</h2>`:""}${b}</section>`;
+const tabla=(h,f)=>`<div class="tabla"><table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${f.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${h.length}">Todavía no hay registros.</td></tr>`}</tbody></table></div>`;
+const kpi=(n,t,c="")=>`<div class="tarjeta dato ${c}"><strong>${n}</strong>${t}</div>`;
+const barra=(n,v)=>`<div class="barra"><span>${n}</span><i><b style="width:${v}%"></b></i><span>${v} %</span></div>`;
+const acreditados=()=>S.insc.filter(d=>S.notas[d]!==""&&+S.notas[d]>=80);
+const pendientes=()=>S.insc.filter(d=>S.notas[d]===""||S.notas[d]===undefined).length;
+const disciplinar=()=>{const v=S.acciones.filter(a=>a.e!=="cancelada");return v.length?Math.round(100*v.filter(a=>a.a===1).length/v.length):0};
+function avisar(m){const a=$("#aviso");a.textContent=m;a.hidden=false;clearTimeout(avisar.t);avisar.t=setTimeout(()=>a.hidden=true,3800)}
+
+const V={
+inicio(){const r=S.rol;
+ const k={resp:[kpi(S.acciones.length,"acciones en mi Centro"),kpi(disciplinar()+" %","oferta disciplinar (meta 50 %)",disciplinar()<50?"alerta":""),kpi(pendientes(),"calificaciones pendientes",pendientes()?"aviso":""),kpi(acreditados().length,"participantes acreditados")],
+  cgai:[kpi(S.acciones.filter(a=>a.e==="en validación").length,"acciones por dictaminar","aviso"),kpi(S.acciones.filter(a=>a.e==="aprobada").length,"acciones aprobadas"),kpi(S.solicitud?1:0,"solicitudes de constancias"),kpi(6,"áreas del perfil")],
+  inst:[kpi(1,"grupo a mi cargo"),kpi(S.evid.filter(e=>e.e==="pendiente").length,"evidencias por revisar","aviso"),kpi(pendientes(),"calificaciones pendientes",pendientes()?"alerta":""),kpi(S.reporte,"estado del reporte")],
+  doc:[kpi(1,"curso en proceso"),kpi(S.evid.filter(e=>e.d==="Docente 01").length,"evidencias cargadas"),kpi("90 h","acumuladas en el ciclo"),kpi(S.consta["Docente 01"]?1:0,"constancias de soporte")]}[r];
+ const p={resp:[["Registrar una acción formativa","nueva","T1"],["Inscribir docentes","inscripciones","T3"],["Validar el reporte final","reporte","T8"],["Integrar el expediente","expediente","T9"]],
+  cgai:[["Dictaminar acciones","validacion","T2"],["Consultar constancias","constancias","T10"],["Cobertura de toda la Red","reportes","T12"]],
+  inst:[["Revisar evidencias","revision","T5"],["Capturar calificaciones","calificaciones","T6"],["Enviar el reporte final","reporte","T7"]],
+  doc:[["Cargar una evidencia","evidencias","T4"],["Ver mi trayecto formativo","trayecto",""]]}[r];
+ return `<div class="rejilla">${k.join("")}</div>`+card("Qué sigue",`<ul class="lista">${p.map(x=>`<li><span>${x[0]}</span><a class="boton sec" href="#${x[1]}">Abrir</a></li>`).join("")}</ul>`)+(r==="resp"?card("Plazos del grupo simulado",tabla(["Entrega","Plazo","Estado"],[["Reporte final","5 días hábiles tras el cierre",tag(S.reporte==="validado"?"validado":"por vencer")],["Solicitud de constancias","10 días tras el cierre",tag(S.solicitud?"enviado":"pendiente")]])):"")},
+
+acciones(){return (disciplinar()<50?`<p class="nota pend">La oferta disciplinar es de ${disciplinar()} %. Las reglas piden al menos 50 %.</p>`:"")+card("Oferta de mi Centro",tabla(["Acción formativa","Área","Horas","Inicio","Estado",""],S.acciones.map(a=>[esc(a.t),AREAS[a.a],a.h,a.i,tag(a.e),["borrador","observada"].includes(a.e)?`<button data-do="enviar" data-id="${a.id}">Enviar a validación</button>`:a.e==="aprobada"?"No editable":""]))+`<div class="acciones"><a class="boton" href="#nueva">Registrar acción</a></div>`)},
+
+nueva(){return card("Datos de la acción (T1)",`<form id="f-nueva" novalidate><div class="campos">
+ <div><label for="t">Título</label><input id="t" required></div>
+ <div><label for="a">Área del perfil</label><select id="a">${AREAS.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></div>
+ <div><label for="tp">Tipo de acción</label><select id="tp"><option>Formación estructurada</option><option>Colegiada y colaborativa</option><option>Innovación aplicada e investigación sobre la práctica</option><option>Vinculación e internacionalización con transferencia</option><option>Acreditación y certificación de saberes</option></select></div>
+ <div><label for="m">Modalidad</label><select id="m"><option>Presencial</option><option>Virtual</option><option>Mixta</option></select></div>
+ <div><label for="h">Horas (mínimo 20)</label><input id="h" type="number" value="20"></div>
+ <div><label for="c">Cupo (20 a 30)</label><input id="c" type="number" value="25"></div>
+ <div><label for="i">Fecha de inicio</label><input id="i" type="date" value="2027-06-07"></div>
+ <div><label for="fa">Facilitador</label><select id="fa"><option>Instructor 01</option><option>Instructor 02</option></select></div>
+ </div><div style="margin-top:14px"><label for="j">Justificación (obligatoria si el cupo está fuera de 20 a 30)</label><textarea id="j" rows="2"></textarea></div>
+ <p class="error" id="err" role="alert"></p><div class="acciones"><button>Guardar como borrador</button><a class="boton sec" href="#acciones">Cancelar</a></div></form>`)},
+
+validacion(){const a=S.acciones.find(x=>x.e==="en validación");if(!a)return card("Validación",`<p class="nota">No hay acciones pendientes de dictamen.</p>`);
+ const n=["Pertinencia","Calidad","Alineación con un área del perfil","Evidencia","Acompañamiento","Transferencia"];
+ return card(esc(a.t),`<p>${AREAS[a.a]} · ${a.h} horas · inicia ${a.i}</p><fieldset style="border:1px solid var(--gris-300);border-radius:6px"><legend>Seis criterios de validación (T2)</legend>${n.map((x,i)=>`<label><input type="checkbox" data-crit="${i}" ${S.crit[i]?"checked":""}>${x}</label>`).join("")}</fieldset><div style="margin-top:12px"><label for="com">Comentarios (obligatorios al observar)</label><textarea id="com" rows="2"></textarea></div><div class="acciones"><button data-do="aprobar" data-id="${a.id}" ${S.crit.every(Boolean)?"":"disabled"}>Aprobar</button><button class="peligro" data-do="observar" data-id="${a.id}">Observar</button></div>`)},
+
+inscripciones(){return card("Diseño de secuencias didácticas · grupo A (T3)",`<div class="campos"><div><label for="correo">Inscribir por correo institucional</label><input id="correo" type="email" placeholder="docente@example.test"></div></div><div class="acciones"><button data-do="inscribir">Inscribir</button><button class="sec" data-do="lista">Importar lista (vista previa)</button><span>${S.insc.length} de 25 lugares</span></div><div id="previa"></div>`)+card("Inscritos",tabla(["Docente","Estado"],S.insc.map(d=>[esc(d),tag("inscrito")])))},
+
+planeacion(){return card("Planeación didáctica",`<div class="campos"><div><label for="pl">Archivo (PDF)</label><input id="pl" type="file" accept=".pdf"></div></div><p class="nota pend">Con menos de siete días antes del inicio se muestra una advertencia y queda registrada.</p><div class="acciones"><button data-do="demo" data-m="Planeación adjuntada (simulado).">Adjuntar</button></div>`)},
+
+evidencias(){return card("Cargar evidencia (T4)",`<div class="campos"><div><label for="en">Nombre de la evidencia</label><input id="en" placeholder="Producto final"></div><div><label for="ef">Archivo</label><input id="ef" type="file"></div></div><div class="acciones"><button data-do="subir">Cargar</button></div>`)+card("Mis evidencias",tabla(["Evidencia","Estado","Retroalimentación"],S.evid.filter(e=>e.d==="Docente 01").map(e=>[esc(e.n),tag(e.e),esc(e.r||"—")]))+`<p class="nota">Una evidencia revisada no se borra; se carga una nueva.</p>`)},
+
+revision(){return card("Evidencias de mi grupo (T5)",tabla(["Docente","Evidencia","Estado","Revisión"],S.evid.map((e,i)=>[e.d,esc(e.n),tag(e.e),e.e==="pendiente"?`<input aria-label="Retroalimentación para ${esc(e.n)}" id="r${i}" placeholder="Retroalimentación"> <div class="acciones" style="margin-top:6px"><button data-do="aceptar" data-id="${i}">Aceptar</button><button class="sec" data-do="comentar" data-id="${i}">Con observaciones</button></div>`:esc(e.r)])))},
+
+calificaciones(){const b=!["borrador","devuelto"].includes(S.reporte);return (b?`<p class="nota">El reporte está ${S.reporte}: las calificaciones están bloqueadas.</p>`:"")+card("Captura de calificaciones (T6)",tabla(["Docente","Calificación (0–100)","Resultado"],S.insc.map(d=>[esc(d),`<input style="max-width:110px" type="number" min="0" max="100" aria-label="Calificación de ${esc(d)}" data-nota="${esc(d)}" value="${S.notas[d]??""}" ${b?"disabled":""}>`,S.notas[d]===""||S.notas[d]===undefined?tag("pendiente"):tag(+S.notas[d]>=80?"acreditado":"no acreditado")]))+`<p>Acredita con 80 o más.</p><div class="acciones"><a class="boton" href="#reporte">Ir al reporte final</a></div>`)},
+
+reporte(){const p=pendientes(),r=S.reporte,orden=["borrador","enviado","validado"];
+ return `<ul class="pasos">${["Borrador","Enviado por el instructor","Validado por el responsable"].map((x,i)=>`<li class="${i<=orden.indexOf(r)?"hecho":""}">${x}</li>`).join("")}</ul>`+card("Reporte final del curso "+tag(r),`<div class="rejilla">${kpi(S.insc.length,"inscritos")}${kpi(acreditados().length,"acreditados")}${kpi(p,"pendientes",p?"alerta":"")}</div><div class="acciones">${S.rol==="inst"?`<button data-do="rep" data-v="enviado" ${p||!["borrador","devuelto"].includes(r)?"disabled":""}>Enviar reporte (T7)</button>`:`<button data-do="rep" data-v="validado" ${r==="enviado"?"":"disabled"}>Validar (T8)</button><button class="sec" data-do="rep" data-v="devuelto" ${r==="enviado"?"":"disabled"}>Devolver con observaciones</button>`}</div>${p?`<p class="nota pend">No se puede enviar con calificaciones pendientes.</p>`:""}`)},
+
+expediente(){const v=S.reporte==="validado",e=S.evid.every(x=>x.e!=="pendiente");
+ return card("Expediente de solicitud de constancias (T9)",`<ul class="lista"><li>Reporte final validado ${tag(v?"validado":"pendiente")}</li><li>Evidencias revisadas ${tag(e?"aceptada":"pendiente")}</li><li>Estatus de cada participante ${tag(pendientes()?"pendiente":"vigente")}</li></ul><p><b>Asunto:</b> Solicitud de constancias_PD-001_CUValles</p><div class="acciones"><button data-do="solicitar" ${v&&e&&!S.solicitud?"":"disabled"}>${S.solicitud?"Solicitud enviada":"Marcar como enviada"}</button></div>`)},
+
+constancias(){if(S.rol==="doc"){return S.consta["Docente 01"]?constancia("Docente 01"):card("Mis constancias",`<p class="nota">Todavía no tienes constancias de soporte.</p>`)}
+ const filas=S.insc.map(d=>{const c=S.consta[d],ok=S.reporte==="validado"&&acreditados().includes(d);return[d,tag(S.notas[d]===""?"pendiente":+S.notas[d]>=80?"acreditado":"no acreditado"),c?tag(c.anulada?"vencido":"vigente").replace("vencido","anulada"):"—",S.rol==="resp"?`<button data-do="emitir" data-id="${d}" ${ok&&(!c||c.anulada)?"":"disabled"}>Emitir</button>`:`<button class="peligro" data-do="anular" data-id="${d}" ${c&&!c.anulada?"":"disabled"}>Anular</button>`]});
+ const u=Object.keys(S.consta).find(d=>!S.consta[d].anulada);
+ return card("Constancias de soporte (T10)",(S.reporte==="validado"?"":`<p class="nota pend">Se emiten cuando el reporte está validado.</p>`)+tabla(["Docente","Resultado","Constancia","Acción"],filas))+(u?constancia(u):"")},
+
+sicat(){return card("Archivo de intercambio con SICAT (T11)",`<p class="nota pend">El formato definitivo depende del diagnóstico F1: carga de archivo o vista concentrada para una sola captura.</p>`+tabla(["Curso","Participante","Calificación","Resultado"],S.insc.map(d=>["PD-001",d,S.notas[d]===""?"—":S.notas[d],tag(acreditados().includes(d)?"acreditado":S.notas[d]===""?"pendiente":"no acreditado")]))+`<div class="acciones"><button data-do="csv">Descargar CSV simulado</button></div>`)},
+
+reportes(){const v=AREAS.map((x,i)=>[x,Math.round(100*S.acciones.filter(a=>a.a===i).length/S.acciones.length)]);
+ return card(`Cobertura por área del perfil · ${S.rol==="cgai"?"toda la Red":"mi Centro"} (T12)`,v.map(x=>barra(...x)).join("")+`<p>Porcentaje de acciones registradas en el ciclo simulado.</p>`)+card("Estado de constancias y plazos",tabla(["Curso","Plazo","Estado"],[["PD-001","10 días tras el cierre",tag(S.solicitud?"enviado":"por vencer")],["PD-000","10 días tras el cierre",tag("vencido")]]))},
+
+trayecto(){return card("Mi trayecto formativo",[[AREAS[0],70],[AREAS[2],45],[AREAS[1],30],[AREAS[3],15],[AREAS[4],0],[AREAS[5],0]].map(x=>barra(...x)).join("")+`<p class="nota">Avance ilustrativo por área para orientar tu siguiente actualización.</p>`)},
+
+admin(){return card("Usuarios y roles",tabla(["Persona","Rol","Centro","Estado"],[["Responsable 01","Responsable PADES","CUValles",tag("vigente")],["Instructor 01","Instructor","CUValles",tag("vigente")],["Docente 01","Docente","CUValles",tag("vigente")]])+`<div class="acciones"><button data-do="demo" data-m="Las cuentas se crean por invitación (simulado).">Invitar persona</button></div>`)+card("Catálogos comunes",tabla(["Catálogo","Elementos"],[["Áreas del perfil",6],["Saberes",25],["Tipos de acción",5]]))},
+
+verificar(){return card("Verificar una constancia de soporte",`<div class="campos"><div><label for="cod">Código de la constancia</label><input id="cod" value="${Object.values(S.consta)[0]?.codigo??"demo-0001"}"></div></div><div class="acciones"><button data-do="verificar">Verificar</button></div><div id="res" role="status"></div>`)}
+};
+function constancia(d){const c=S.consta[d];return `<article class="constancia"><div><h3>Constancia de soporte ${c.anulada?tag("observada").replace("observada","anulada"):""}</h3><p style="font:700 1.5rem var(--titulo);margin:10px 0 0">${d}</p><p>Diseño de secuencias didácticas · 40 horas · CUValles<br>Código: <code>${c.codigo}</code></p><p class="nota pend">Ejemplo simulado sin validez. No sustituye a la constancia oficial que expide la CGAI.</p></div><div><div class="qr" role="img" aria-label="Código QR simulado"></div><small>QR simulado</small></div></article>`}
+
+const TIT={inicio:["Inicio","Resumen y tareas pendientes"],acciones:["Acciones formativas","Registro de la oferta"],nueva:["Registrar acción","Reglas validadas al capturar"],validacion:["Validación CGAI","Dictamen previo al inicio"],inscripciones:["Inscripciones","Cada persona se captura una sola vez"],planeacion:["Planeación didáctica","Se revisa antes del inicio"],evidencias:["Portafolio de evidencias","También desde el teléfono"],revision:["Revisión de evidencias","Retroalimentación por producto"],calificaciones:["Calificaciones","Acreditación automática"],reporte:["Reporte final","Envío, revisión y validación"],expediente:["Expediente","Solicitud completa y a tiempo"],constancias:["Constancias de soporte","Verificables con código y QR"],sicat:["Intercambio con SICAT","Reducir la recaptura"],reportes:["Reportes estadísticos","Datos para orientar la oferta"],trayecto:["Mi trayecto","Historial por área del perfil"],admin:["Usuarios y catálogos","Administración de la CGAI"],verificar:["Verificación pública","Sin iniciar sesión"]};
+
+function pintar(foco){let r=location.hash.slice(1);if(!MENU[S.rol].some(m=>m[0]===r))r=MENU[S.rol][0][0];
+ $("#menu").innerHTML=MENU[S.rol].map(m=>`<a href="#${m[0]}" ${m[0]===r?'aria-current="page"':""}>${m[1]}</a>`).join("");
+ $("#titulo").textContent=TIT[r][0];$("#subtitulo").textContent=TIT[r][1];$("#vista").innerHTML=V[r]();document.title="PADES · "+TIT[r][0];if(foco)$("#titulo").focus({preventScroll:false})}
+addEventListener("hashchange",()=>pintar(true));
+$("#rol").addEventListener("change",e=>{S.rol=e.target.value;history.replaceState(null,"","#"+MENU[S.rol][0][0]);pintar()});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.crit){S.crit[+t.dataset.crit]=t.checked;const b=$('[data-do="aprobar"]');if(b)b.disabled=!S.crit.every(Boolean)}
+ if(t.dataset.nota){const n=t.value===""?"":Math.min(100,Math.max(0,+t.value));S.notas[t.dataset.nota]=n;pintar()}});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id!=="f-nueva")return;
+ const v=id=>$("#"+id).value.trim(),er=[];
+ if(!v("t"))er.push("Escribe el título.");if(+v("h")<20)er.push("La acción requiere al menos 20 horas.");
+ if((+v("c")<20||+v("c")>30)&&!v("j"))er.push("Justifica el cupo fuera de 20 a 30.");if(+v("c")<1)er.push("El cupo debe ser mayor que cero.");if(!v("i"))er.push("Indica la fecha de inicio.");
+ if(er.length){$("#err").textContent=er.join(" ");return}
+ S.acciones.push({id:Date.now(),t:v("t"),a:+v("a"),h:+v("h"),e:"borrador",i:v("i")});avisar("Acción guardada como borrador.");location.hash="acciones"});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(!b)return;const d=b.dataset,a=S.acciones.find(x=>x.id==d.id);
+ const f={enviar(){a.e="en validación";S.crit.fill(false);avisar("Enviada a la CGAI.")},
+ aprobar(){a.e="aprobada";S.crit.fill(false);avisar("Dictamen registrado: aprobada.")},
+ observar(){if(!$("#com").value.trim()){avisar("Escribe los comentarios para observar.");return false}a.e="observada";avisar("La acción vuelve al responsable.")},
+ inscribir(){const c=$("#correo").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(c)){avisar("Escribe un correo válido.");return false}if(["enviado","validado"].includes(S.reporte)){avisar("No se inscribe con el reporte enviado o validado.");return false}const n="Docente "+String(S.insc.length+1).padStart(2,"0");S.insc.push(n);S.notas[n]="";avisar(n+" inscrito (simulado).")},
+ lista(){$("#previa").innerHTML=`<p class="nota">Vista previa: <b>18 altas</b>, <b>2 duplicados</b> y <b>1 error</b>. Nada se guarda hasta confirmar.</p>`;return false},
+ subir(){const n=$("#en").value.trim();if(!n){avisar("Escribe el nombre de la evidencia.");return false}S.evid.push({n,d:"Docente 01",e:"pendiente",r:""});avisar("Evidencia cargada.")},
+ aceptar(){const x=S.evid[d.id];x.r=$("#r"+d.id).value||"Aceptada.";x.e="aceptada"},
+ comentar(){const t=$("#r"+d.id).value.trim();if(!t){avisar("Escribe la retroalimentación.");return false}S.evid[d.id].r=t;S.evid[d.id].e="con observaciones"},
+ rep(){S.reporte=d.v;avisar("Reporte "+d.v+".")},
+ solicitar(){S.solicitud=true;avisar("Solicitud marcada como enviada.")},
+ emitir(){S.consta[d.id]={codigo:"demo-"+Math.random().toString(36).slice(2,10),anulada:false};avisar("Constancia emitida.")},
+ anular(){S.consta[d.id].anulada=true;avisar("Constancia anulada.")},
+ verificar(){const k=Object.entries(S.consta).find(x=>x[1].codigo===$("#cod").value.trim());$("#res").innerHTML=k?`<p class="nota ${k[1].anulada?"mal":""}" style="margin-top:14px"><b>${k[1].anulada?"Constancia anulada":"Constancia vigente"}</b><br>${k[0]} · Diseño de secuencias didácticas · 40 horas · CUValles<br>No sustituye a la constancia oficial de la CGAI.</p>`:`<p class="nota mal" style="margin-top:14px">No encontrada.</p>`;return false},
+ csv(){const u=URL.createObjectURL(new Blob(["curso,participante,calificacion\n"+S.insc.map(x=>`PD-001,${x},${S.notas[x]??""}`).join("\n")],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="intercambio-simulado.csv";l.click();URL.revokeObjectURL(u);return false},
+ demo(){avisar(d.m);return false}}[d.do];
+ if(f&&f()!==false)pintar()});
+pintar();
+</script>
+</body>
+</html>
