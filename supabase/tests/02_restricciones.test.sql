@@ -1,7 +1,7 @@
 -- Límites y restricciones del esquema (RF02, RF04, RF05, RF13, RF21).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(33);
 
 -- Datos simulados
 insert into auth.users (id, email) values
@@ -44,6 +44,9 @@ select throws_ok(
   $$ insert into public.usuario (id, nombre, correo)
      values ('00000000-0000-0000-0000-000000000003', 'Repetida', E'docente@example.test ') $$,
   '23514', null, 'se rechaza un correo con espacio de no separación');
+
+insert into public.usuario (id, nombre, correo) values
+  ('00000000-0000-0000-0000-000000000003', 'Otra persona simulada', 'otra@example.test');
 
 -- RF02 · cupo y facilitador (CP-RF02-01 a 03)
 select lives_ok(
@@ -149,7 +152,15 @@ insert into public.inscripcion (id, grupo_id, docente_id) values
   ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000030',
    '00000000-0000-0000-0000-000000000002'),
   ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000030',
-   '00000000-0000-0000-0000-000000000001');
+   '00000000-0000-0000-0000-000000000003');
+select throws_ok(
+  $$ insert into public.inscripcion (grupo_id, docente_id)
+     values ('20000000-0000-0000-0000-000000000030', '00000000-0000-0000-0000-000000000001') $$,
+  '23514', null, 'H6 quien facilita no se inscribe en su grupo');
+select throws_ok(
+  $$ insert into public.asignacion_rol (usuario_id, rol)
+     values ('00000000-0000-0000-0000-000000000003', 'docente') $$,
+  '23514', null, 'D1 el rol docente exige Centro');
 insert into public.evidencia (inscripcion_id, nombre, ruta_archivo)
   values ('30000000-0000-0000-0000-000000000001', 'Evidencia', 'simulada/evidencia.pdf');
 select throws_ok(

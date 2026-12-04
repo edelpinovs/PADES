@@ -12,6 +12,6 @@
 | Constancias de soporte | Descarga propias | — | Genera | Consulta |
 | Reportes | Su trayecto | Sus grupos | Su Centro | Toda la Red |
 
-La versión final será la matriz rol × operación × Centro, implementada con políticas RLS y probada con casos permitidos y denegados.
+El detalle por tabla, las decisiones y los casos de prueba están en la [matriz de acceso](https://github.com/edelpinovs/PADES/blob/main/docs/arquitectura/matriz-de-acceso.md), implementada con políticas RLS. Sigue siendo preliminar hasta E1.
 
-> La administración de usuarios (RF21) no figura en la matriz preliminar. Aquí se asigna a la CGAI; confirmar en E1 si el responsable PADES gestiona usuarios de su Centro.
+> La administración de usuarios (RF21) no figura en la matriz preliminar. Solo la CGAI la ejerce en la primera versión; confirmar en E1.
