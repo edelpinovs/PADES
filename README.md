@@ -51,7 +51,7 @@ wiki/         fuente de la wiki de GitHub
 
 ## Ejecutar en local
 
-Requiere Node.js 22.12 o posterior.
+Requiere Node.js 24 (fijado en `.nvmrc`; Vercel y la CI usan la misma versión).
 
 ```sh
 npm ci
