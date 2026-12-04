@@ -1,0 +1,14 @@
+name: Problema (backlog de problemas)
+description: Dificultad de diseño, proceso o contexto que alimenta la investigación (Conboy et al., 2015)
+labels: ["tipo:problema"]
+body:
+  - type: textarea
+    id: problema
+    attributes: { label: Problema observado }
+    validations: { required: true }
+  - type: input
+    id: origen
+    attributes: { label: "Origen (sprint, episodio o entrevista seudonimizada)" }
+  - type: textarea
+    id: opciones
+    attributes: { label: Opciones y decisión (enlaza el ADR si aplica) }

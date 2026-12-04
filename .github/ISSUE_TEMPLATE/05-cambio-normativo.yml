@@ -1,0 +1,19 @@
+name: Cambio en reglas o en SICAT
+description: Una regla, formato o sistema externo cambió y puede desactualizar requisitos
+labels: ["tipo:problema", "dependencia-externa"]
+body:
+  - type: input
+    id: fuente
+    attributes: { label: Documento o sistema que cambió y fecha }
+    validations: { required: true }
+  - type: textarea
+    id: impacto
+    attributes: { label: Requisitos y pruebas afectados }
+    validations: { required: true }
+  - type: checkboxes
+    id: acciones
+    attributes:
+      label: Acciones
+      options:
+        - label: Matriz regla–requisito actualizada
+        - label: ADR registrado

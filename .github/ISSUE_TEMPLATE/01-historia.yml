@@ -1,0 +1,33 @@
+name: Historia de usuario
+description: Requisito funcional con criterios de aceptación
+title: "[RFxx] "
+labels: ["tipo:historia"]
+body:
+  - type: textarea
+    id: historia
+    attributes:
+      label: Historia
+      placeholder: Como [rol], quiero [capacidad], para [beneficio].
+    validations: { required: true }
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      placeholder: "- [ ] Dado..., cuando..., entonces..."
+    validations: { required: true }
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente (regla, documento o minuta)
+    validations: { required: true }
+  - type: dropdown
+    id: moscow
+    attributes:
+      label: MoSCoW
+      options: [Must, Should, Could, "Won't"]
+    validations: { required: true }
+  - type: dropdown
+    id: rol
+    attributes:
+      label: Rol principal
+      options: [Docente, Instructor, Responsable PADES, CGAI]

@@ -1,0 +1,24 @@
+name: Defecto
+description: Comportamiento incorrecto. No incluyas datos personales.
+labels: ["tipo:defecto"]
+body:
+  - type: textarea
+    id: pasos
+    attributes: { label: Pasos para reproducir (con datos simulados) }
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes: { label: Resultado esperado y obtenido }
+    validations: { required: true }
+  - type: dropdown
+    id: severidad
+    attributes:
+      label: Severidad
+      options: [Crítica, Mayor, Menor]
+    validations: { required: true }
+  - type: input
+    id: requisito
+    attributes: { label: Requisito o caso de prueba afectado }
+  - type: input
+    id: version
+    attributes: { label: Versión o commit }

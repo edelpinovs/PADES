@@ -1,0 +1,10 @@
+# Registros de decisión de arquitectura
+
+| ADR | Decisión | Estado |
+|---|---|---|
+| [0001](0001-nextjs-sobre-supabase.md) | Next.js sobre Supabase | Aceptada |
+| [0002](0002-estructura-y-backlog-como-codigo.md) | Repositorio único y backlog como código | Propuesta |
+
+Para una nueva decisión, copia [plantilla.md](plantilla.md) con el siguiente número.
+
+Pendientes previstos: formato de intercambio con SICAT (F1), almacenamiento y límites de archivo, biblioteca de PDF y QR, reportes, hospedaje y herramientas de prueba (F3), recorte de alcance (S2, si aplica).

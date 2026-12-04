@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+  # Activar en el Sprint 0, cuando exista package.json
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule: { interval: weekly }

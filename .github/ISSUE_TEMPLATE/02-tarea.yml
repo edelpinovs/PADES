@@ -1,0 +1,20 @@
+name: Tarea
+description: Tarea técnica, de investigación, evaluación o documentación
+labels: ["tipo:tarea"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes: { label: Objetivo }
+    validations: { required: true }
+  - type: textarea
+    id: terminado
+    attributes: { label: Criterios de terminado, placeholder: "- [ ] " }
+    validations: { required: true }
+  - type: dropdown
+    id: oe
+    attributes:
+      label: Objetivo específico
+      options: ["Ninguno", OE1, OE2, OE3, OE4, OE5]
+  - type: textarea
+    id: evidencia
+    attributes: { label: Evidencia que dejará }

@@ -1,0 +1,30 @@
+# Dependencias y compilación
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Datos del estudio y documentos que no se publican
+privado/
+datos-reales/
+*.pdf
+*.docx
+*.xlsx
+
+# Python y sistema
+__pycache__/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

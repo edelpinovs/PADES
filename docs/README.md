@@ -1,0 +1,13 @@
+# Documentación y evidencias
+
+| Carpeta | Contenido | Fase |
+|---|---|---|
+| [adr/](adr/README.md) | Decisiones de arquitectura y de recorte | todas |
+| [diagnostico/](diagnostico/README.md) | BPMN, línea base, ficha de intercambio con SICAT | F1 |
+| [requisitos/](requisitos/README.md) | Matriz regla–requisito–prueba | F2 |
+| [arquitectura/](arquitectura/README.md) | C4, modelo de datos, matriz de acceso | F3 |
+| [evaluacion/](evaluacion/protocolo-de-evaluacion.md) | Protocolo, instrumentos e informes | F6 |
+| [actas/](actas/plantilla-revision-de-sprint.md) | Revisiones de sprint, minutas, demostración | F2–F6 |
+| [bitacora/](bitacora/README.md) | Bitácora personal y retrospectivas | F4 |
+
+La wiki explica; `docs/` conserva la evidencia versionada. Nada de lo que hay aquí identifica a participantes.
