@@ -74,3 +74,24 @@ La hizo el mismo modelo que escribe en este proyecto como asistente: no es una r
 ## Dictamen
 
 **Conviene corregir H21 antes de fusionar**: ocurre en el flujo que este PR añade. H24 debe comprobarse antes de usar la aplicación con personas reales. H22, H23, H25 y H26 pueden planearse. Siguen pendientes de la lista del PR: aceptar el ADR-0004, definir las variables en Vercel y probar con una cuenta real.
+
+## Corrección de H21
+
+4 de diciembre de 2026. Primero las pruebas, en [`proxy.test.ts`](../../../src/proxy.test.ts), y después la corrección.
+
+| Commit | Contenido | CI: Aplicación |
+|---|---|---|
+| `a498beb` | pruebas sin la corrección | [**FAIL**: 2 de 65](https://github.com/edelpinovs/PADES/actions/runs/47409550543/job/145309068694), las dos de acción de servidor sin sesión vigente |
+| `b395d1f` | corrección | [**PASS**: 65 de 65](https://github.com/edelpinovs/PADES/actions/runs/47410249883/job/145311526347); también pasan base de datos y backlog |
+
+Ante una acción de servidor sin sesión vigente, `proxy.ts` cierra la sesión, la deja ejecutarse sin las cookies de sesión y las borra en el navegador. Un formulario sin JavaScript o una visita siguen recibiendo la redirección 303.
+
+Se repitió el recorrido en Chrome contra el servidor simulado: el caso 7 ahora lleva a `/ingresar` sin cookies. Los demás casos dan el mismo resultado, incluidos H22 (caso 9) y H23 (caso 10).
+
+**Límites:**
+
+- Tras pulsar «Cerrar sesión» con la sesión vencida no aparece el aviso de inactividad.
+- Toda acción privada futura tiene que comprobar la sesión y redirigir; si no lo hace, se ejecuta sin sesión y RLS no le entrega datos, pero la persona no recibe una explicación. Queda escrito en el ADR-0004 y en `src/README.md`.
+- El recorrido en navegador es manual y no forma parte de la CI.
+
+**Dictamen actualizado:** H21 ya no impide fusionar. Siguen abiertas H22 a H26; H24 debe comprobarse antes de usar la aplicación con personas reales. La corrección y esta revisión son del mismo asistente.
