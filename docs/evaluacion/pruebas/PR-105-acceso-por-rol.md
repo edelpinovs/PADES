@@ -56,3 +56,5 @@ Deducidas por lectura de [`000500`](../../../supabase/migrations/20261204000500_
 ## Dictamen
 
 Las 108 pruebas pasan y los casos de la matriz no muestran accesos indebidos entre los ensayados. Se recomienda corregir H8, con su prueba, antes de fusionar. H9 a H11 requieren decisión. Antes de la compuerta E4 hay que completar las pruebas que faltan.
+
+**Seguimiento:** el #105 se fusionó antes de que esta revisión entrara al repositorio. H8 se reprodujo y se corrigió en el [#106](PR-106-reporte-completo.md).
