@@ -34,6 +34,13 @@ Status · Fase · Sprint · MoSCoW · Módulo · Objetivo · Puntos · Inicio ·
 - Viernes de cierre: revisión, acta, etiqueta de versión, velocidad.
 - Mensual: revisar [riesgos](Riesgos) y matriz regla–requisito.
 
-## Protección de `main` (tras el Sprint 0)
+## Protección de `main`
 
-PR obligatorio, CI obligatoria, historial lineal, sin *force push*. Sin aprobaciones obligatorias: con una sola persona bloquearían la fusión.
+Activa desde el 3 de diciembre de 2026: pull request obligatorio, fusión solo con *squash*, comprobaciones de CI y Vercel en verde, conversaciones resueltas, sin *force push* ni borrado. No se exigen aprobaciones: GitHub no permite aprobar un PR propio y el proyecto lo opera una sola persona.
+
+## Cómo apruebo un pull request
+
+1. Abrir el PR y revisar *Files changed*.
+2. Revisar como QA: criterios de aceptación, comprobaciones en verde y vista previa de Vercel.
+3. Dejar la revisión como comentario (*Review changes → Comment*).
+4. **Squash and merge**. Fusionar es la aprobación; queda registrada con fecha y autor.
