@@ -40,3 +40,12 @@ export function leerEntornoSupabase(variables: Variables = variablesDelProceso()
   rechazarClaveSecreta(clavePublica);
   return { url, clavePublica };
 }
+
+export function haySupabase(): boolean {
+  try {
+    leerEntornoSupabase();
+    return true;
+  } catch {
+    return false;
+  }
+}
