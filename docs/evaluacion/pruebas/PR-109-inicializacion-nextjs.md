@@ -120,3 +120,19 @@ Se introdujo un defecto a la vez, se ejecutaron `lint`, `typecheck`, `test` y `b
 ### Dictamen
 
 Se mantiene: el criterio de PLT-01 se cumple y **H14 conviene corregirla antes de fusionar**. H17 es barata de cubrir en el mismo PR. H15, H16 y H18 pueden esperar.
+
+## Corrección de H14 y H17
+
+4 de diciembre de 2026. Primero las pruebas, en [`next-config.test.ts`](../../../src/next-config.test.ts), y después la corrección.
+
+| Commit | Contenido | CI: Aplicación |
+|---|---|---|
+| `8a704d4` | pruebas sin la corrección | [**FAIL**: 3 de 17](https://github.com/edelpinovs/PADES/actions/runs/47383127290/job/145216249180), las tres de clave secreta al compilar |
+| `5abf103` | corrección de H14 | [**PASS**: 17 de 17](https://github.com/edelpinovs/PADES/actions/runs/47384158359/job/145219913311); también pasan base de datos, backlog y Vercel |
+
+- **H14, corregida:** `next.config.ts` llama a `rechazarClaveSecreta` y la compilación se detiene. En local, `npm run build` termina con error con la clave ficticia puesta como variable de entorno o en un archivo `.env.production.local` temporal; con la página temporal de cliente, ningún archivo de `.next/static` contiene la clave.
+- **H17, cubierta:** 8 pruebas nuevas sobre la configuración (seis casos de clave y dos de rutas y cabeceras). Al repetir los defectos, quitar la reescritura de `/prototipo` o la cabecera `X-Robots-Tag` ahora se detecta.
+
+**Límites:** solo se revisa `NEXT_PUBLIC_SUPABASE_ANON_KEY`; una clave secreta puesta en otra variable no detiene la compilación. Se reconocen los formatos `sb_secret_` y JWT con rol `service_role`. Las pruebas de H17 comprueban lo que declara la configuración, no las respuestas de un servidor.
+
+**Dictamen actualizado:** H14 ya no impide fusionar. Quedan H15, H16 y H18, de severidad baja. La corrección y esta revisión son del mismo asistente.
