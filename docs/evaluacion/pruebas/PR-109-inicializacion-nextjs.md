@@ -79,3 +79,44 @@ La hizo el mismo asistente que escribió el cambio: no es una revisión independ
 ## Dictamen
 
 El criterio de aceptación de PLT-01 se cumple y las comprobaciones fallan cuando deben. No hay defectos que afecten lo publicado hoy. **H14 conviene corregirla antes de fusionar**, porque el PR presenta esa protección como existente.
+
+## Segunda revisión (`1ab25a1`)
+
+4 de diciembre de 2026. `1ab25a1` solo agregó este registro sobre el commit probado. La [CI de ese commit](https://github.com/edelpinovs/PADES/actions/runs/47380630490) pasa: 9 pruebas unitarias y 144 de base de datos. La hizo el mismo modelo que figura como coautor del cambio: tampoco es independiente.
+
+### Repetido en local (Windows 10, Node.js 24.15.0)
+
+| Comprobación | Resultado |
+|---|---|
+| `lint`, `typecheck`, `test` (9 de 9) y `build` | pasan |
+| Códigos de respuesta de las seis rutas de la tabla, con `next start` | coinciden |
+| Cabeceras en `/` y `/prototipo`; `/prototipo` idéntico al archivo | coinciden |
+| H14: build con una clave ficticia `sb_secret_…` y una página temporal de cliente | **confirmada**: el build termina bien y un archivo de `.next/static` contiene la clave; sin la página, ninguno |
+| Vista previa de Vercel sin sesión | redirige (302); no se revisó con sesión |
+
+### Qué detectan las comprobaciones de la CI
+
+Se introdujo un defecto a la vez, se ejecutaron `lint`, `typecheck`, `test` y `build`, y se restauró el archivo.
+
+| Defecto introducido | Resultado |
+|---|---|
+| Quitar el rechazo de claves `sb_secret_` | detectado |
+| Quitar el rechazo del rol `service_role` | detectado |
+| Quitar la conversión de base64url al leer el token | **no detectado** |
+| Leer una variable de entorno con otro nombre | **no detectado** |
+| Quitar la reescritura de `/prototipo` | **no detectado** |
+| Quitar la cabecera `X-Robots-Tag` | **no detectado** (la portada y el prototipo conservan además su etiqueta `robots`) |
+
+### Observaciones nuevas
+
+| ID | Severidad | Observación | Consecuencia | Propuesta |
+|---|---|---|---|---|
+| H17 | Media | Ninguna prueba automática cubre la reescritura ni las cabeceras de `next.config.ts` | la URL publicada `/prototipo` puede dejar de funcionar con la CI en verde | probar `rewrites()` y `headers()`, o consultar las rutas contra `next start` en la CI |
+| H18 | Baja | Las pruebas de `entorno.ts` pasan siempre las variables a mano y su token ficticio no necesita la conversión de base64url | un nombre de variable equivocado, o una clave `service_role` que requiera la conversión, no se detectarían | una prueba que lea `process.env` y un token cuya carga contenga `-` o `_` |
+
+- Sobre H16: `engines` declara `>=22.12`, pero Vitest 5.1.1 solo admite `^22.12.0`, `^24.0.0` o `>=26.0.0`. Node.js 23 y 25 cumplen lo declarado y no esa dependencia.
+- La CI avisa que `eslint@9.39.5` ya no tiene soporte. Subir de versión mayor está excluido en Dependabot porque `eslint-config-next` aún no la admite, según el comentario del archivo; no se comprobó.
+
+### Dictamen
+
+Se mantiene: el criterio de PLT-01 se cumple y **H14 conviene corregirla antes de fusionar**. H17 es barata de cubrir en el mismo PR. H15, H16 y H18 pueden esperar.
