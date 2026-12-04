@@ -16,30 +16,30 @@ select ('00000000-0000-0000-0000-0000000000' || lpad(n::text, 2, '0'))::uuid, r:
 from (values (1, 'cgai', null), (2, 'responsable_pades', 903), (4, 'instructor', 903),
              (5, 'docente', 903), (6, 'docente', 903), (7, 'docente', 903)) v(n, r, c);
 
--- Un grupo por caso: 41-45 acciones canceladas, 46 reemisión, 47-49 facilitador sin rol.
+-- Un grupo por caso: 41-45 y 50 acciones canceladas, 46 reemisión, 47-49 facilitador sin rol.
 insert into public.accion_formativa
   (id, centro_id, tipo_accion_id, area_id, titulo, horas, modalidad, fecha_inicio, fecha_fin, estado, creada_por)
 select ('10000000-0000-0000-0000-0000000000' || n)::uuid, 903, 1, 1, 'Acción simulada ' || n, 20, 'virtual',
        '2027-03-01', '2027-03-31', e::public.estado_accion, '00000000-0000-0000-0000-000000000002'
 from (values (41, 'cancelada'), (42, 'cancelada'), (43, 'cancelada'), (44, 'cancelada'), (45, 'cancelada'),
-             (46, 'aprobada'), (47, 'aprobada'), (48, 'borrador'), (49, 'en_validacion')) v(n, e);
+             (46, 'aprobada'), (50, 'cancelada'), (47, 'aprobada'), (48, 'borrador'), (49, 'en_validacion')) v(n, e);
 insert into public.grupo (id, accion_id, nombre, facilitador_id, cupo)
 select ('20000000-0000-0000-0000-0000000000' || n)::uuid, ('10000000-0000-0000-0000-0000000000' || n)::uuid,
        'G' || n, ('00000000-0000-0000-0000-0000000000' || f)::uuid, 25
-from (values (41, '04'), (42, '04'), (43, '04'), (44, '04'), (45, '04'), (46, '04'),
+from (values (41, '04'), (42, '04'), (43, '04'), (44, '04'), (45, '04'), (46, '04'), (50, '04'),
              (47, '06'), (48, '06'), (49, '01')) v(n, f);
 insert into public.inscripcion (id, grupo_id, docente_id)
 select ('30000000-0000-0000-0000-0000000000' || i)::uuid, ('20000000-0000-0000-0000-0000000000' || g)::uuid,
        ('00000000-0000-0000-0000-0000000000' || d)::uuid
 from (values (41, 41, '05'), (42, 42, '05'), (43, 43, '05'), (44, 44, '05'), (45, 45, '05'),
-             (46, 46, '05'), (47, 47, '05'), (57, 47, '07')) v(i, g, d);
+             (46, 46, '05'), (50, 50, '05'), (47, 47, '05'), (57, 47, '07')) v(i, g, d);
 insert into public.calificacion (inscripcion_id, valor, capturada_por)
 select ('30000000-0000-0000-0000-0000000000' || i)::uuid, 90, '00000000-0000-0000-0000-000000000004'
-from unnest(array[42, 43, 44, 45, 46]) i;
+from unnest(array[42, 43, 44, 45, 46, 50]) i;
 insert into public.reporte_final (grupo_id, estado, enviado_en, enviado_por, validado_por, validado_en)
 select ('20000000-0000-0000-0000-0000000000' || n)::uuid, e::public.estado_reporte, now(),
        '00000000-0000-0000-0000-000000000004', v::uuid, case when v is not null then now() end
-from (values (43, 'enviado', null), (44, 'validado', '00000000-0000-0000-0000-000000000002'),
+from (values (43, 'enviado', null), (50, 'enviado', null), (44, 'validado', '00000000-0000-0000-0000-000000000002'),
              (45, 'validado', '00000000-0000-0000-0000-000000000002'),
              (46, 'validado', '00000000-0000-0000-0000-000000000002')) t(n, e, v);
 insert into public.solicitud_constancias (accion_id, integrada_por)
@@ -65,7 +65,7 @@ select throws_ok($q$ select public.enviar_reporte('20000000-0000-0000-0000-00000
 reset role; select pg_temp.como(2);
 select throws_ok($q$ select public.validar_reporte('20000000-0000-0000-0000-000000000043') $q$,
   '23514', null, 'H9 no se valida el reporte');
-select throws_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000043', 'Observación simulada') $q$,
+select throws_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000050', 'Observación simulada') $q$,
   '23514', null, 'H9 no se devuelve el reporte');
 select throws_ok($q$ insert into public.solicitud_constancias (accion_id)
   values ('10000000-0000-0000-0000-000000000044') $q$, '42501', null, 'H9 no se integra una solicitud');
