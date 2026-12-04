@@ -62,3 +62,17 @@ La hizo el mismo modelo que figura como coautor del cambio: no es una revisión 
 ## Dictamen
 
 H15 y H16 quedan corregidas según lo comprobado en local y en la CI. **Se puede fusionar**; H20 es menor. Conviene fusionarlo antes que el [#110](PR-110-actualizacion-dependencias.md), con el que tiene conflicto. De la aplicación siguen abiertas H18 y H20.
+
+## Seguimiento
+
+El #111 se fusionó el 4 de diciembre de 2026 a las 18:41 UTC, antes de que este registro entrara al repositorio. Llega con el [PR #112](https://github.com/edelpinovs/PADES/pull/112).
+
+**H20, cubierta:** `not-found.test.ts` comprueba `href="/prototipo"`.
+
+| Comprobación | Resultado |
+|---|---|
+| En local: `lint`, `typecheck`, `build` y pruebas | pasan, 22 de 22 |
+| En local, con el enlace mal escrito a propósito | falla la prueba nueva (1 de 22) |
+| [CI de `6f61b8b`](https://github.com/edelpinovs/PADES/actions/runs/47401678808) | **PASS**: 22 pruebas unitarias; base de datos y backlog pasan |
+
+De la aplicación sigue abierta H18; de las dependencias, H19.
