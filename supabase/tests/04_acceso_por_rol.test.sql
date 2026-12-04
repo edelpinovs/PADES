@@ -257,6 +257,30 @@ select throws_ok($q$ select public.inscribir('20000000-0000-0000-0000-0000000000
 select lives_ok($q$ select public.inscribir('20000000-0000-0000-0000-000000000024', '00000000-0000-0000-0000-000000000006') $q$,
   'con el reporte devuelto sí se inscribe');
 
+-- RF09 · salida de un reporte enviado con pendientes: devolver, calificar y reenviar (grupo G21).
+reset role; select pg_temp.como(4);
+select throws_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000021', 'Observación simulada') $q$,
+  '42501', null, 'quien envió no devuelve su reporte');
+reset role; select pg_temp.como(2);
+select throws_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000021', '  ') $q$,
+  '23514', null, 'la devolución exige observaciones');
+select lives_ok($q$ select public.devolver_reporte('20000000-0000-0000-0000-000000000021', 'Observación simulada') $q$,
+  'el responsable devuelve el reporte');
+select results_eq(
+  $q$ select estado::text, observaciones from public.reporte_final
+      where grupo_id = '20000000-0000-0000-0000-000000000021' $q$,
+  $q$ values ('devuelto'::text, 'Observación simulada'::text) $q$,
+  'el reporte queda devuelto con sus observaciones');
+reset role; select pg_temp.como(4);
+select lives_ok($q$ insert into public.calificacion (inscripcion_id, valor)
+  select id, 85 from public.inscripcion where grupo_id = '20000000-0000-0000-0000-000000000021' $q$,
+  'tras la devolución se capturan las calificaciones pendientes');
+select lives_ok($q$ select public.enviar_reporte('20000000-0000-0000-0000-000000000021') $q$,
+  'el reporte devuelto se reenvía');
+reset role; select pg_temp.como(2);
+select lives_ok($q$ select public.validar_reporte('20000000-0000-0000-0000-000000000021') $q$,
+  'el reporte reenviado y completo se valida');
+
 reset role;
 select * from finish();
 rollback;
