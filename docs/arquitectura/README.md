@@ -22,4 +22,4 @@ flowchart TB
   N --> F[Supabase Storage]
 ```
 
-Ver el modelo de datos preliminar en la [wiki](../../wiki/Arquitectura-y-datos.md).
+Ver el [modelo de datos](modelo-de-datos.md) y el resumen en la [wiki](../../wiki/Arquitectura-y-datos.md).

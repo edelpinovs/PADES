@@ -7,6 +7,7 @@
 | [requisitos/](requisitos/README.md) | Matriz regla–requisito–prueba | F2 |
 | [arquitectura/](arquitectura/README.md) | C4, modelo de datos, matriz de acceso | F3 |
 | [evaluacion/](evaluacion/protocolo-de-evaluacion.md) | Protocolo, instrumentos e informes | F6 |
+| [evaluacion/pruebas/](evaluacion/pruebas/PR-102-modelo-de-datos.md) | Registros de pruebas por pull request (E2) | F3–F5 |
 | [actas/](actas/plantilla-revision-de-sprint.md) | Revisiones de sprint, minutas, demostración | F2–F6 |
 | [bitacora/](bitacora/README.md) | Bitácora personal y retrospectivas | F4 |
 
