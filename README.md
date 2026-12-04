@@ -50,7 +50,7 @@ wiki/         fuente de la wiki de GitHub
 
 ## Para dirección de tesis y cliente
 
-Toda la documentación se puede consultar sin cuenta de GitHub. Empieza por la [guía de consulta](wiki/Guia-de-consulta.md).
+Toda la documentación se puede consultar sin cuenta de GitHub. Empieza por la [guía de consulta](wiki/Guia-de-consulta.md) o ve el [tablero](https://github.com/users/edelpinovs/projects/3).
 
 ## Gestión
 
