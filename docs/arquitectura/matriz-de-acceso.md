@@ -1,6 +1,6 @@
 # Matriz de acceso rol × operación × Centro (F3-03)
 
-**Estado: aprobada el 3 de diciembre de 2026**, con las recomendaciones de D1 a D12. Sigue siendo preliminar hasta la validación E1. Se implementa en las migraciones `000400` a `000600` y se prueba en [`04_acceso_por_rol`](../../supabase/tests/04_acceso_por_rol.test.sql).
+**Estado: aprobada el 3 de diciembre de 2026**, con las recomendaciones de D1 a D12. Sigue siendo preliminar hasta la validación E1. Se implementa en las migraciones `000400` a `000700` y se prueba en [`04_acceso_por_rol`](../../supabase/tests/04_acceso_por_rol.test.sql).
 
 Fuentes: criterios de [RF01 a RF22](../../wiki/Requisitos.md), [Roles y permisos](../../wiki/Roles-y-permisos.md) y el [modelo de datos](modelo-de-datos.md). Lo marcado con **D1 a D12** son decisiones tomadas que E1 puede cambiar.
 
@@ -65,8 +65,8 @@ RLS decide qué filas se tocan, pero no basta para limitar columnas ni transicio
 | Enviar a validación | responsable del Centro | estado de origen; la fecha de inicio no ha pasado (CP-RF04-04) |
 | Dictaminar | CGAI | crea el dictamen y cambia el estado en una sola transacción |
 | Inscribir | responsable del Centro | acción aprobada, cupo (CP-RF05-03), reporte sin enviar ni validar |
-| Enviar, validar o devolver el reporte | instructor / responsable | sin calificaciones pendientes al enviar ni al validar; no valida quien lo envió |
-| Emitir constancia | responsable del Centro | participante acreditado y reporte validado |
+| Enviar, validar o devolver el reporte | instructor / responsable | acción no cancelada; sin calificaciones pendientes al enviar ni al validar; no valida quien lo envió |
+| Emitir constancia | responsable del Centro | acción no cancelada, participante acreditado y reporte validado; una sola vigente por inscripción |
 | Verificar constancia | `anon` | devuelve solo datos mínimos o «no encontrada» (D10) |
 | Buscar docente para inscribir | responsable | coincidencia exacta por correo; devuelve nombre e identificador |
 
@@ -152,3 +152,14 @@ Además de las políticas: `reporte_final.enviado_por` (D8), anulación de const
 | Políticas de Storage | pendientes: requieren el ADR de almacenamiento (F3-04) |
 | Bitácora (RF22) e historial de calificaciones (H4) | pendientes |
 | Excepción justificada para superar el cupo al inscribir | pendiente; hoy el cupo no se supera |
+| D13 a D15 | implementadas |
+
+## Decisiones posteriores a la revisión
+
+Tomadas el 3 de diciembre de 2026; preliminares hasta E1.
+
+| ID | Pregunta | Decisión |
+|---|---|---|
+| D13 | ¿Qué admite una acción cancelada? (H9) | No se califica, no se envía, valida ni devuelve el reporte, y no se solicita ni emite constancia. Lo ya emitido se conserva y la CGAI puede anularlo |
+| D14 | ¿Se reemite una constancia anulada? (H10) | Sí: una sola vigente por inscripción; la anulada se conserva y la nueva tiene otro código |
+| D15 | ¿Basta figurar como facilitador? (H11) | No: también se exige el rol `instructor`. La prohibición de decidir sobre una acción propia aplica con o sin el rol |
