@@ -229,6 +229,7 @@ update public.area set nombre = 'Cambiada' where id = 1;
 select is((select nombre from public.area where id = 1), 'Pedagógica-didáctica', 'CA-25 un responsable no modifica catálogos');
 
 -- H8 · inscripción y validación según el estado del reporte. Cada caso usa su propio grupo.
+reset role;
 insert into public.accion_formativa
   (id, centro_id, tipo_accion_id, area_id, titulo, horas, modalidad, fecha_inicio, fecha_fin, estado, creada_por)
 select ('10000000-0000-0000-0000-0000000000' || n)::uuid, 901, 1, 1, 'Acción simulada ' || n, 20, 'virtual',
