@@ -12,6 +12,10 @@ describe("página no encontrada", () => {
     expect(html).toContain("<main>");
   });
 
+  it("ofrece ir al prototipo", () => {
+    expect(html).toContain('href="/prototipo"');
+  });
+
   it("tiene título propio", () => {
     expect(metadata.title).toBe("Página no encontrada · PADES");
   });
