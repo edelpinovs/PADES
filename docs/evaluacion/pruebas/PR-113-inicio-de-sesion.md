@@ -95,3 +95,33 @@ Se repitió el recorrido en Chrome contra el servidor simulado: el caso 7 ahora 
 - El recorrido en navegador es manual y no forma parte de la CI.
 
 **Dictamen actualizado:** H21 ya no impide fusionar. Siguen abiertas H22 a H26; H24 debe comprobarse antes de usar la aplicación con personas reales. La corrección y esta revisión son del mismo asistente.
+
+## Tras la fusión (`938b6d4`)
+
+El #113 se fusionó el 4 de diciembre de 2026 a las 19:49 UTC. El contenido de `main` es el mismo que el de la cabeza de la rama (`git diff 5672213 938b6d4` no muestra cambios).
+
+| Comprobación | Resultado |
+|---|---|
+| [CI de `main`](https://github.com/edelpinovs/PADES/actions/runs/47412352078) | **PASS**: Node.js 24.22.3, sin vulnerabilidades reportadas, 65 pruebas unitarias y 144 de base de datos |
+| En local (Windows 10): `npm ci`, `lint`, `typecheck`, `test` (65 de 65) y `build` | pasan |
+| Producción: `/`, `/prototipo`, `/ingresar` | 200 |
+| Producción: `/panel` y `/panel/otra` sin sesión | 303 hacia `/ingresar` |
+| Producción: `/panel` con cookies inventadas | 303 y borra esas cookies |
+| Producción: `/prototipo/` y `/no-existe` | 308 y 404 |
+| Producción: cabeceras de `/ingresar` | `noindex`, `nosniff`, `Referrer-Policy` y sin almacenamiento en caché |
+
+### El ingreso no está disponible en producción
+
+El proyecto de Vercel **no tiene ninguna variable de entorno** (revisado en su configuración). Por eso las redirecciones de la tabla no demuestran que se consulte a Supabase: sin configuración, `proxy.ts` responde igual.
+
+| ID | Severidad | Observación | Cómo se obtuvo | Propuesta |
+|---|---|---|---|---|
+| H27 | Baja | La portada enlaza a `/ingresar` y el formulario pide la contraseña aunque el ambiente no pueda iniciar sesión; el aviso aparece solo después de enviarla | Configuración de Vercel y lectura de `acciones.ts`; no se envió el formulario en producción | definir las variables (PLT-06) o avisar antes y desactivar el formulario |
+
+### Sigue sin probar
+
+- El ingreso contra el proyecto de Supabase alojado: a la hora de esta revisión, la única cuenta registrada no tenía ningún inicio de sesión.
+- La lectura del perfil con las políticas del proyecto alojado: la consulta de solo lectura no permite cambiar al rol `authenticated`, y no se hizo con permisos de escritura.
+- H24, el límite de intentos del proyecto alojado.
+
+**Dictamen:** el código fusionado se comporta como en la rama probada. **#38 debe seguir abierto** hasta probar un ingreso real. Siguen abiertas H22 a H27, y H24 debe comprobarse antes de usar la aplicación con otras personas. Esta revisión la hizo el mismo modelo que asiste en el proyecto: no es independiente.
