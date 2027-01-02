@@ -80,4 +80,4 @@ Este repositorio **no contiene datos personales**. Solo se usan datos simulados.
 ## Autoría
 
 Edel Pino González. Dirección de tesis: Dra. María de Lourdes Ahumada Ruíz.
-Licencia aún no definida: todos los derechos reservados.
+Todos los derechos reservados. Ver [LICENSE](LICENSE).
